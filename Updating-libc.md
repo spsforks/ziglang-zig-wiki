@@ -176,7 +176,7 @@ echo -e '#!/bin/sh\nzig cc -target aarch64-linux-musl $@' > ~/local/bin/zcc && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/aarch64"   --target=aarch64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
-echo -e '#!/bin/sh\nzig cc -target arm-linux-musl $@' > ~/local/bin/zcc && \
+echo -e '#!/bin/sh\nzig cc -target arm-linux-musleabi $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/arm"   --target=arm   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
@@ -193,17 +193,17 @@ echo -e '#!/bin/sh\nzig cc -target loongarch64-linux-musl $@' > ~/local/bin/zcc 
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/loongarch64"   --target=loongarch64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
-echo -e '#!/bin/sh\nzig cc -target mips-linux-musl $@' > ~/local/bin/zcc && \
+echo -e '#!/bin/sh\nzig cc -target mips-linux-musleabi $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/mips"   --target=mips   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
-echo -e '#!/bin/sh\nzig cc -target mips64-linux-musl $@' > ~/local/bin/zcc && \
+echo -e '#!/bin/sh\nzig cc -target mips64-linux-muslabi64 $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/mips64" --target=mips64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
-echo -e '#!/bin/sh\nzig cc -target powerpc-linux-musl $@' > ~/local/bin/zcc && \
+echo -e '#!/bin/sh\nzig cc -target powerpc-linux-musleabi $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/powerpc"   --target=powerpc   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
@@ -256,7 +256,6 @@ andy@ark ~/src/musl ((v1.2.5))> find -name "libc.so"
 ./build-all/powerpc64/lib/libc.so
 ./build-all/riscv32/lib/libc.so
 ./build-all/riscv64/lib/libc.so
-./build-all/s390x/lib/libc.so
 ./build-all/x86_64/lib/libc.so
 ```
 
