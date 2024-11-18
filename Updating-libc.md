@@ -22,7 +22,7 @@ Next, git clone glibc.
 ```
 git clone git://sourceware.org/git/glibc.git
 cd glibc
-git checkout glibc-2.39 # the tag of the version to update to
+git checkout glibc-2.40 # the tag of the version to update to
 ```
 
 Assuming the path of that is `~/glibc`, make a new directory and go to it. Then run the Python commands, each of which uses all CPU cores and takes a long time. If any of them fail, look at the logs to find out why, correct it, and then start the command again. Unfortunately each command will delete its own previous progress and start over.
@@ -32,7 +32,7 @@ mkdir multi
 cd multi
 python3 ~/glibc/scripts/build-many-glibcs.py . checkout
 cd src/glibc
-git checkout glibc-2.39 # the tag of the version to update to
+git checkout glibc-2.40 # the tag of the version to update to
 cd -
 python3 ~/glibc/scripts/build-many-glibcs.py . host-libraries # took 51s with 32 CPU cores
 python3 ~/glibc/scripts/build-many-glibcs.py . compilers # took 2h11m with 64 CPU cores
@@ -80,15 +80,17 @@ rm -rf obj/ && make DESTDIR=build-all/aarch64     install-headers ARCH=aarch64  
 rm -rf obj/ && make DESTDIR=build-all/arm         install-headers ARCH=arm         prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/i386        install-headers ARCH=i386        prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/loongarch64 install-headers ARCH=loongarch64 prefix=/usr/local/musl
+rm -rf obj/ && make DESTDIR=build-all/m68k        install-headers ARCH=m68k        prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/mips        install-headers ARCH=mips        prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/mips64      install-headers ARCH=mips64      prefix=/usr/local/musl
+rm -rf obj/ && make DESTDIR=build-all/mipsn32     install-headers ARCH=mipsn32     prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/powerpc     install-headers ARCH=powerpc     prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/powerpc64   install-headers ARCH=powerpc64   prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/riscv32     install-headers ARCH=riscv32     prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/riscv64     install-headers ARCH=riscv64     prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/s390x       install-headers ARCH=s390x       prefix=/usr/local/musl
+rm -rf obj/ && make DESTDIR=build-all/x32         install-headers ARCH=x32         prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/x86_64      install-headers ARCH=x86_64      prefix=/usr/local/musl
-rm -rf obj/ && make DESTDIR=build-all/m68k        install-headers ARCH=m68k        prefix=/usr/local/musl
 ```
 
 Make sure the list of architectures in `tools/process_headers.zig` is complete
@@ -118,10 +120,8 @@ Remove the non-supported architectures:
 
 ```sh
 rm -rf arch/microblaze
-rm -rf arch/mipsn32
 rm -rf arch/or1k
 rm -rf arch/sh
-rm -rf arch/x32
 ```
 
 Next, look at a `git status` and `git diff` and make sure everything looks OK.
@@ -137,9 +137,10 @@ section, and should be deleted:
 ```sh
 rm arch/arm/arch.mak
 rm arch/i386/arch.mak
-rm arch/mips/arch.mak
-rm arch/powerpc/arch.mak
 rm arch/m68k/arch.mak
+rm arch/mips/arch.mak
+rm arch/mipsn32/arch.mak
+rm arch/powerpc/arch.mak
 ```
 
 If there are any new ones not covered in this list, support needs to be added
@@ -175,8 +176,6 @@ echo -e '#!/bin/sh\nzig cc -target aarch64-linux-musl $@' > ~/local/bin/zcc && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/aarch64"   --target=aarch64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
-# fatal error: error in backend: Do not know how to soften this operator's operand!
-# zig: error: clang frontend command failed with exit code 139 (use -v to see invocation)
 echo -e '#!/bin/sh\nzig cc -target arm-linux-musl $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/arm"   --target=arm   --disable-static && \
@@ -186,6 +185,12 @@ echo -e '#!/bin/sh\nzig cc -target arm-linux-musl $@' > ~/local/bin/zcc && \
 echo -e '#!/bin/sh\nzig cc -target x86-linux-musl $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/i386"   --target=i386   --disable-static && \
+  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
+
+# I had to temporarily patch zig's compiler_rt to get this one to work.
+echo -e '#!/bin/sh\nzig cc -target loongarch64-linux-musl $@' > ~/local/bin/zcc && \
+  make distclean && \
+  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/loongarch64"   --target=loongarch64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
 echo -e '#!/bin/sh\nzig cc -target mips-linux-musl $@' > ~/local/bin/zcc && \
@@ -208,13 +213,17 @@ echo -e '#!/bin/sh\nzig cc -target powerpc64-linux-musl $@' > ~/local/bin/zcc &&
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/powerpc64"   --target=powerpc64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
+# I had to temporarily patch zig's compiler_rt to get this one to work.
+echo -e '#!/bin/sh\nzig cc -target riscv32-linux-musl $@' > ~/local/bin/zcc && \
+  make distclean && \
+  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/riscv32"   --target=riscv32   --disable-static && \
+  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
+
 echo -e '#!/bin/sh\nzig cc -target riscv64-linux-musl $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/riscv64"   --target=riscv64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 
-# error: unknown target CPU 'generic'
-# note: valid target CPU values are: arch8, z10, arch9, z196, arch10, zEC12, arch11, z13, arch12, z14, arch13, z15, arch14
 echo -e '#!/bin/sh\nzig cc -target s390x-linux-musl $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/s390x"   --target=s390x   --disable-static && \
@@ -223,25 +232,6 @@ echo -e '#!/bin/sh\nzig cc -target s390x-linux-musl $@' > ~/local/bin/zcc && \
 echo -e '#!/bin/sh\nzig cc -target x86_64-linux-musl $@' > ~/local/bin/zcc && \
   make distclean && \
   PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/x86_64"   --target=x86_64   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-# checking whether C compiler works... no; compiler output follows:
-# /home/andy/local/bin/zcc: line 2: 2622967 Segmentation fault      (core dumped) zig cc -target m68k-linux-musl $@
-echo -e '#!/bin/sh\nzig cc -target m68k-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/m68k"   --target=m68k   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-# I had to temporarily patch zig's compiler_rt to get this one to work.
-echo -e '#!/bin/sh\nzig cc -target riscv32-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/riscv32"   --target=riscv32   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-# I had to temporarily patch zig's compiler_rt to get this one to work.
-echo -e '#!/bin/sh\nzig cc -target loongarch64-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/loongarch64"   --target=loongarch64   --disable-static && \
   PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
 ```
 
@@ -255,15 +245,19 @@ newly working architecture to the `arches` global variable in
 Anyway you should now have `libc.so` built for multiple architectures:
 
 ```
-andy@ark ~/src/musl ((v1.2.4))> find -name "libc.so"
-./build-all/riscv64/lib/libc.so
+andy@ark ~/src/musl ((v1.2.5))> find -name "libc.so"
+./build-all/aarch64/lib/libc.so
+./build-all/arm/lib/libc.so
+./build-all/i386/lib/libc.so
+./build-all/loongarch64/lib/libc.so
 ./build-all/mips/lib/libc.so
 ./build-all/mips64/lib/libc.so
-./build-all/aarch64/lib/libc.so
-./build-all/i386/lib/libc.so
-./build-all/x86_64/lib/libc.so
 ./build-all/powerpc/lib/libc.so
 ./build-all/powerpc64/lib/libc.so
+./build-all/riscv32/lib/libc.so
+./build-all/riscv64/lib/libc.so
+./build-all/s390x/lib/libc.so
+./build-all/x86_64/lib/libc.so
 ```
 
 From the root of the zig source repository:
@@ -318,7 +312,6 @@ make SHELL=/bin/sh ARCH=arm        INSTALL_HDR_PATH=dest/arm        headers_inst
 make SHELL=/bin/sh ARCH=arm64      INSTALL_HDR_PATH=dest/arm64      headers_install
 make SHELL=/bin/sh ARCH=csky       INSTALL_HDR_PATH=dest/csky       headers_install
 make SHELL=/bin/sh ARCH=hexagon    INSTALL_HDR_PATH=dest/hexagon    headers_install
-make SHELL=/bin/sh ARCH=ia64       INSTALL_HDR_PATH=dest/ia64       headers_install
 make SHELL=/bin/sh ARCH=loongarch  INSTALL_HDR_PATH=dest/loongarch  headers_install
 make SHELL=/bin/sh ARCH=m68k       INSTALL_HDR_PATH=dest/m68k       headers_install
 make SHELL=/bin/sh ARCH=microblaze INSTALL_HDR_PATH=dest/microblaze headers_install
