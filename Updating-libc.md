@@ -311,10 +311,12 @@ andy@ark ~/src/musl ((v1.2.5))> find -name "libc.so"
 ./build-all/loongarch64/lib/libc.so
 ./build-all/mips/lib/libc.so
 ./build-all/mips64/lib/libc.so
+./build-all/mipsn32/lib/libc.so
 ./build-all/powerpc/lib/libc.so
 ./build-all/powerpc64/lib/libc.so
 ./build-all/riscv32/lib/libc.so
 ./build-all/riscv64/lib/libc.so
+./build-all/s390x/lib/libc.so
 ./build-all/x86_64/lib/libc.so
 ```
 
