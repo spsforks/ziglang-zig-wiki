@@ -160,79 +160,138 @@ If musl added any new architectures, add them to `musl_arch_names` in
 
 `lib/libc/musl/libc.S` contains stubs for all the dynamic symbols of musl's `libc.so`. It is generated from `tools/gen_stubs.zig`.
 
-First, cross-compile musl for all the supported architectures.
+First, apply this patch to musl's build system:
 
-Unfortunately, Zig's compiler_rt symbols will end up inside libc.so. Usually
-this is harmless since these symbols are weak and overridden by libc, however
-in this use case we are running a tool which inspects the symbols of libc.so to
-find out what *musl* has inside of it. So,
-[temporarily hack up Zig's compiler_rt](https://gist.github.com/andrewrk/4702aa82a14a865bafe0b9d61c961e7e)
-to omit as many of the symbols as possible, especially the ones that have the
-same name as libc symbols, such as `memset`.
+```diff
+diff --git a/Makefile b/Makefile
+index 3ad88b35..e1c6e55e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -40,11 +40,11 @@ IMPH = $(addprefix $(srcdir)/, src/internal/stdio_impl.h src/internal/pthread_im
+
+ LDFLAGS =
+ LDFLAGS_AUTO =
+-LIBCC = -lgcc
++#LIBCC = -lgcc
+ CPPFLAGS =
+ CFLAGS =
+ CFLAGS_AUTO = -Os -pipe
+diff --git a/configure b/configure
+index bc9fbe48..fe86ba5c 100755
+--- a/configure
++++ b/configure
+@@ -600,7 +600,7 @@ tryldflag LDFLAGS_AUTO -Wl,--hash-style=both
+ # libc.so will crash at runtime during relocation processing.
+ # The common way this can happen is failure to link the compiler
+ # runtime library; implementation error is also a possibility.
+-tryldflag LDFLAGS_AUTO -Wl,--no-undefined
++#tryldflag LDFLAGS_AUTO -Wl,--no-undefined
+
+ # Avoid exporting symbols from compiler runtime libraries. They
+ # should be hidden anyway, but some toolchains including old gcc
+@@ -615,13 +615,13 @@ tryldflag LDFLAGS_AUTO -Wl,--exclude-libs=ALL
+ tryldflag LDFLAGS_AUTO -Wl,--dynamic-list="$srcdir/dynamic.list"
+
+ # Find compiler runtime library
+-test -z "$LIBCC" && tryldflag LIBCC -lgcc && tryldflag LIBCC -lgcc_eh
+-test -z "$LIBCC" && tryldflag LIBCC -lcompiler_rt
+-test -z "$LIBCC" && try_libcc=`$CC -print-libgcc-file-name 2>/dev/null` \
+-                 && tryldflag LIBCC "$try_libcc"
+-test -z "$LIBCC" && try_libcc=`$CC -print-file-name=libpcc.a 2>/dev/null` \
+-                 && tryldflag LIBCC "$try_libcc"
+-printf "using compiler runtime libraries: %s\n" "$LIBCC"
++#test -z "$LIBCC" && tryldflag LIBCC -lgcc && tryldflag LIBCC -lgcc_eh
++#test -z "$LIBCC" && tryldflag LIBCC -lcompiler_rt
++#test -z "$LIBCC" && try_libcc=`$CC -print-libgcc-file-name 2>/dev/null` \
++#                 && tryldflag LIBCC "$try_libcc"
++#test -z "$LIBCC" && try_libcc=`$CC -print-file-name=libpcc.a 2>/dev/null` \
++#                 && tryldflag LIBCC "$try_libcc"
++#printf "using compiler runtime libraries: %s\n" "$LIBCC"
+
+ # Figure out arch variants for archs with variants
+ SUBARCH=
+```
+
+This ensures that musl can build with `-rtlib=none`, despite the fact that this results in undefined symbols that would normally be fulfilled by compiler-rt. (We don't want those symbols showing up as defined in the resulting `libc.so`.)
+
+Next, cross-compile musl for all the supported architectures:
 
 ```
-echo -e '#!/bin/sh\nzig cc -target aarch64-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/aarch64"   --target=aarch64   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
+mkdir -p build-all
+echo -e '#!/bin/sh\nzig cc -target aarch64-linux-musl $@' > $(pwd)/build-all/zcc-aarch64
+echo -e '#!/bin/sh\nzig cc -target arm-linux-musleabi $@' > $(pwd)/build-all/zcc-arm
+echo -e '#!/bin/sh\nzig cc -target x86-linux-musl $@' > $(pwd)/build-all/zcc-i386
+echo -e '#!/bin/sh\nzig cc -target loongarch64-linux-musl $@' > $(pwd)/build-all/zcc-loongarch64
+echo -e '#!/bin/sh\nzig cc -target mips-linux-musleabi $@' > $(pwd)/build-all/zcc-mips
+echo -e '#!/bin/sh\nzig cc -target mips64-linux-muslabi64 $@' > $(pwd)/build-all/zcc-mips64
+echo -e '#!/bin/sh\nzig cc -target mips64-linux-muslabin32 $@' > $(pwd)/build-all/zcc-mipsn32
+echo -e '#!/bin/sh\nzig cc -target powerpc-linux-musleabi $@' > $(pwd)/build-all/zcc-powerpc
+echo -e '#!/bin/sh\nzig cc -target powerpc64-linux-musl $@' > $(pwd)/build-all/zcc-powerpc64
+echo -e '#!/bin/sh\nzig cc -target riscv32-linux-musl $@' > $(pwd)/build-all/zcc-riscv32
+echo -e '#!/bin/sh\nzig cc -target riscv64-linux-musl $@' > $(pwd)/build-all/zcc-riscv64
+echo -e '#!/bin/sh\nzig cc -target s390x-linux-musl $@' > $(pwd)/build-all/zcc-s390x
+echo -e '#!/bin/sh\nzig cc -target x86_64-linux-muslx32 $@' > $(pwd)/build-all/zcc-x32
+echo -e '#!/bin/sh\nzig cc -target x86_64-linux-musl $@' > $(pwd)/build-all/zcc-x86_64
+chmod +x $(pwd)/build-all/zcc-*
+export PATH=$(pwd)/build-all:$PATH
 
-echo -e '#!/bin/sh\nzig cc -target arm-linux-musleabi $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/arm"   --target=arm   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-# I had to temporarily patch zig's compiler_rt to get this one to work.
-echo -e '#!/bin/sh\nzig cc -target x86-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/i386"   --target=i386   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-# I had to temporarily patch zig's compiler_rt to get this one to work.
-echo -e '#!/bin/sh\nzig cc -target loongarch64-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/loongarch64"   --target=loongarch64   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-echo -e '#!/bin/sh\nzig cc -target mips-linux-musleabi $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/mips"   --target=mips   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-echo -e '#!/bin/sh\nzig cc -target mips64-linux-muslabi64 $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/mips64" --target=mips64   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-echo -e '#!/bin/sh\nzig cc -target powerpc-linux-musleabi $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/powerpc"   --target=powerpc   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-echo -e '#!/bin/sh\nzig cc -target powerpc64-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/powerpc64"   --target=powerpc64   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-# I had to temporarily patch zig's compiler_rt to get this one to work.
-echo -e '#!/bin/sh\nzig cc -target riscv32-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/riscv32"   --target=riscv32   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-echo -e '#!/bin/sh\nzig cc -target riscv64-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/riscv64"   --target=riscv64   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-echo -e '#!/bin/sh\nzig cc -target s390x-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/s390x"   --target=s390x   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
-
-echo -e '#!/bin/sh\nzig cc -target x86_64-linux-musl $@' > ~/local/bin/zcc && \
-  make distclean && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc ./configure --prefix="$(pwd)/build-all/x86_64"   --target=x86_64   --disable-static && \
-  PATH="$HOME/local/bin:$PATH" CC=zcc make -j$(nproc) install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/aarch64 --target=aarch64-linux-musl --disable-static AR="zig ar" CC="zcc-aarch64" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/arm --target=arm-linux-musleabi --disable-static AR="zig ar" CC="zcc-arm" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/i386 --target=i386-linux-musl --disable-static AR="zig ar" CC="zcc-i386" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/loongarch64 --target=loongarch64-linux-musl --disable-static AR="zig ar" CC="zcc-loongarch64" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/mips --target=mips-linux-musleabi --disable-static AR="zig ar" CC="zcc-mips" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/mips64 --target=mips64-linux-muslabi64 --disable-static AR="zig ar" CC="zcc-mips64" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/mipsn32 --target=mips64-linux-muslabin32 --disable-static AR="zig ar" CC="zcc-mipsn32" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/powerpc --target=powerpc-linux-musleabi --disable-static AR="zig ar" CC="zcc-powerpc" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/powerpc64 --target=powerpc64-linux-musl --disable-static AR="zig ar" CC="zcc-powerpc64" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/riscv32 --target=riscv32-linux-musl --disable-static AR="zig ar" CC="zcc-riscv32" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/riscv64 --target=riscv64-linux-musl --disable-static AR="zig ar" CC="zcc-riscv64" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/s390x --target=s390x-linux-musl --disable-static AR="zig ar" CC="zcc-s390x" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+# x32 is currently broken due to relocation errors.
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/x32 --target=x86_64-linux-muslx32 --disable-static AR="zig ar" CC="zcc-x32" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/x86_64 --target=x86_64-linux-musl --disable-static AR="zig ar" CC="zcc-x86_64" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
 ```
 
 Some of these didn't work last time I tried them, as you can see with the
