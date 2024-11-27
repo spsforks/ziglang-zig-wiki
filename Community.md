@@ -202,6 +202,7 @@ https://zig.show/
  * [Awesome Zig](https://github.com/zigcc/awesome-zig): A collection of some awesome public Zig programming language projects.
  * [Zig 中文教程](https://course.ziglang.cc)
  * [Zig 简明教程](https://zoues.com/categories/Ziglang%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B/)
+ * [zig-learning](https://github.com/zouyee/zig-learning) - A bunch of links to blog posts, articles, videos, etc for learning Zig
 
 ## Blog posts
 
