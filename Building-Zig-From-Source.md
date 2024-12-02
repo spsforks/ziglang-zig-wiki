@@ -64,7 +64,7 @@ The easiest way to obtain both of these artifacts is to use [zig-bootstrap](http
 ## Instructions
 
 ```sh
-"$ZIG_PREFIX/bin/zig" build \
+"$ZIG_PREFIX/zig" build \
   -p stage3 \
   --search-prefix "$LLVM_PREFIX" \
   --zig-lib-dir lib \
