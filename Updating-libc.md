@@ -96,7 +96,7 @@ rm -rf obj/ && make DESTDIR=build-all/x86_64      install-headers ARCH=x86_64   
 Make sure the list of architectures in `tools/process_headers.zig` is complete
 in that it lists all of the musl targets which have corresponding Zig targets.
 Any additional targets you add, add to the `available_libcs` variable in
-`src/target.zig`.
+`lib/std/zig/target.zig`.
 
 Next, use `tools/process_headers.zig`, with these parameters:
  * `--abi musl`
@@ -295,13 +295,12 @@ make distclean && \
 ```
 
 Some of these didn't work last time I tried them, as you can see with the
-comments that contain error messages. These are bugs that should be fixed in
-zig or in clang. However, fixing those bugs is a separate issue that won't
-block the musl upgrade process. If any of them start working, then add the
-newly working architecture to the `arches` global variable in
+comments. These are bugs that should be fixed in zig or in clang. However,
+fixing those bugs is a separate issue that won't block the musl upgrade
+process. If any of them start working, then add the newly working target in
 `tools/gen_stubs.zig`.
 
-Anyway you should now have `libc.so` built for multiple architectures:
+You should now have `libc.so` built for multiple architectures:
 
 ```
 andy@ark ~/src/musl ((v1.2.5))> find -name "libc.so"
@@ -326,9 +325,7 @@ From the root of the zig source repository:
 zig run tools/gen_stubs.zig -- ~/src/musl/build-all >lib/libc/musl/libc.S
 ```
 
-Pay attention to the stderr output of this command. It may reveal an issue has occurred that will require you to massage the data by editing gen_stubs.zig.
-
-Check the `git diff` to make sure everything seems OK. In particular, look for wrongly included compiler-rt symbols that should be added to the blacklist in `tools/gen_stubs.zig`.
+Pay attention to the stderr output of this command. It may reveal an issue has occurred that will require you to massage the data by editing `tools/gen_stubs.zig`.
 
 To verify that the stub `libc.so` matches the "real" musl `libc.so` first build a zig hello world that dynamically links musl:
 
