@@ -363,7 +363,6 @@ git clone https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
 ... and checkout the latest stable patch release. Stable kernel version is prominently displayed in the front-page of [kernel.org](https://kernel.org). Run the following commands:
 
 ```
-make SHELL=/bin/sh ARCH=alpha      INSTALL_HDR_PATH=dest/alpha      headers_install
 make SHELL=/bin/sh ARCH=arc        INSTALL_HDR_PATH=dest/arc        headers_install
 make SHELL=/bin/sh ARCH=arm        INSTALL_HDR_PATH=dest/arm        headers_install
 make SHELL=/bin/sh ARCH=arm64      INSTALL_HDR_PATH=dest/arm64      headers_install
@@ -371,15 +370,10 @@ make SHELL=/bin/sh ARCH=csky       INSTALL_HDR_PATH=dest/csky       headers_inst
 make SHELL=/bin/sh ARCH=hexagon    INSTALL_HDR_PATH=dest/hexagon    headers_install
 make SHELL=/bin/sh ARCH=loongarch  INSTALL_HDR_PATH=dest/loongarch  headers_install
 make SHELL=/bin/sh ARCH=m68k       INSTALL_HDR_PATH=dest/m68k       headers_install
-make SHELL=/bin/sh ARCH=microblaze INSTALL_HDR_PATH=dest/microblaze headers_install
 make SHELL=/bin/sh ARCH=mips       INSTALL_HDR_PATH=dest/mips       headers_install
-make SHELL=/bin/sh ARCH=nios2      INSTALL_HDR_PATH=dest/nios2      headers_install
-make SHELL=/bin/sh ARCH=openrisc   INSTALL_HDR_PATH=dest/openrisc   headers_install
-make SHELL=/bin/sh ARCH=parisc     INSTALL_HDR_PATH=dest/parisc     headers_install
 make SHELL=/bin/sh ARCH=powerpc    INSTALL_HDR_PATH=dest/powerpc    headers_install
 make SHELL=/bin/sh ARCH=riscv      INSTALL_HDR_PATH=dest/riscv      headers_install
 make SHELL=/bin/sh ARCH=s390       INSTALL_HDR_PATH=dest/s390       headers_install
-make SHELL=/bin/sh ARCH=sh         INSTALL_HDR_PATH=dest/sh         headers_install
 make SHELL=/bin/sh ARCH=sparc      INSTALL_HDR_PATH=dest/sparc      headers_install
 make SHELL=/bin/sh ARCH=x86        INSTALL_HDR_PATH=dest/x86        headers_install
 make SHELL=/bin/sh ARCH=xtensa     INSTALL_HDR_PATH=dest/xtensa     headers_install
@@ -392,38 +386,38 @@ rm -rf lib/libc/include/*-linux-any
 zig run tools/update-linux-headers.zig -- --search-path ~/Downloads/linux/dest --out lib/libc/include
 ```
 
-## freebsd
+## FreeBSD
 
 TODO
 
-## openbsd
+## OpenBSD
 
 TODO
 
-## netbsd
+## NetBSD
 
 TODO
 
-## macOS
+## Darwin
 
 Follow the directions on the README of [ziglang/fetch-them-macos-headers](https://github.com/ziglang/fetch-them-macos-headers).
 
 The "fetch" command has to be run natively on 6 different macOS computers:
 
- * x86_64-macos-11.x.x (Big Sur)
- * x86_64-macos-12.x.x (Monterey)
  * x86_64-macos-13.x.x (Ventura)
- * aarch64-macos-11.x.x (Big Sur)
- * aarch64-macos-12.x.x (Monterey)
+ * x86_64-macos-14.x.x (Sonoma)
+ * x86_64-macos-15.x.x (Sequoia)
  * aarch64-macos-13.x.x (Ventura)
+ * aarch64-macos-14.x.x (Sonoma)
+ * aarch64-macos-15.x.x (Sequoia)
 
 Be sure to run all system updates (other than upgrading to the next major OS version) before running the "fetch" command.
 
 After each fetch command, commit the changes to the repository. Finally, after all fetches have been completed, run the "generate" command, using the destination path of the Zig source repository.
 
-## mingw-w64 (Windows)
+## MinGW-w64 (Windows)
 
-The process-headers tool is not needed for these headers because mingw-w64
+The process-headers tool is not needed for these headers because MinGW-w64
 headers are already multi-architecture.
 
 ```
@@ -467,7 +461,7 @@ Next, sync the content of the following directories into `lib/libc/wasi`:
 * `emmalloc`
 * `libc-bottom-half`
 * `libc-top-half`
-  
+
 The `libc-bottom-half/headers/public` subdirectory should ignored, as its content was already copied to `lib/zig/libc/include/wasm-wasi-musl/wasi`.
 
 Finally, run the usual test suite and watch for regressions.
