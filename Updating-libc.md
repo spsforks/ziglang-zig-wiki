@@ -430,7 +430,7 @@ Check out the latest master branch commit.
 ZIGSRC=$HOME/Downloads/zig
 rm -rf $ZIGSRC/lib/libc/include/any-windows-any /tmp/prefix
 cd mingw-w64-headers
-./configure --prefix=/tmp/prefix --with-default-msvcrt=ucrt
+./configure --prefix=/tmp/prefix --with-default-msvcrt=ucrt --with-libraries=winpthreads
 make install
 mv /tmp/prefix/include $ZIGSRC/lib/libc/include/any-windows-any
 ```
