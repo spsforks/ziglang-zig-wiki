@@ -36,6 +36,12 @@ rm -rf lib/include
 cp -r $LLVM_INSTALL_PREFIX/lib/clang/$VER/include/ lib/
 ```
 
+Remove GPU offload headers:
+
+```
+rm -r lib/include/*{cuda,hip,opencl}*
+```
+
 Update `lib/libcxx/`, `lib/libcxxabi`, and `lib/libunwind` to the latest
 `llvm-project/` respective directory. Only the `include/` directory, `src/`
 directory, and `LICENSE.txt` are copied. CMake, README, shell scripts files are
