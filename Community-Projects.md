@@ -74,6 +74,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [ztags](https://github.com/gpanders/ztags) - Generate `tags` files for Zig source code.
 * [zyg](https://github.com/Opioid/zyg) - Pathtracer written in Zig.
 * [zzz](https://github.com/gruebite/zzz) - A simple human readable data format.
+* [zigcat](https://github.com/abhizig2024/zigcat) - A Lightweight HTTP Web Server
 
 If a project in the above list has been abandoned for over 6 months, you are welcome to edit this wiki and delete it from this list.
 
