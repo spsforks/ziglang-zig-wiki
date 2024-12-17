@@ -400,20 +400,23 @@ TODO
 
 ## Darwin
 
-Follow the directions on the README of [ziglang/fetch-them-macos-headers](https://github.com/ziglang/fetch-them-macos-headers).
-
-The "fetch" command has to be run natively on 6 different macOS computers:
-
- * x86_64-macos-13.x.x (Ventura)
- * x86_64-macos-14.x.x (Sonoma)
- * x86_64-macos-15.x.x (Sequoia)
- * aarch64-macos-13.x.x (Ventura)
- * aarch64-macos-14.x.x (Sonoma)
- * aarch64-macos-15.x.x (Sequoia)
-
-Be sure to run all system updates (other than upgrading to the next major OS version) before running the "fetch" command.
-
-After each fetch command, commit the changes to the repository. Finally, after all fetches have been completed, run the "generate" command, using the destination path of the Zig source repository.
+1. Update to the latest Xcode SDK.
+2. Add additional libc headers to `tools/macos-headers.c` if necessary.
+3. Run `zig run tools/fetch_them_macos_headers.zig -- fetch` to fetch headers from the latest, system-wide SDK into the `headers` directory.
+    * You can optionally pass `--sysroot $SDK_PATH` to use a non-standard SDK path.
+4. Merge `aarch64` and `x86_64` headers:
+    * `mkdir headers/any-macos-any`
+    * `rsync -vaHP headers/aarch64-macos.<VERSION>-none/. headers/any-macos-any/.`
+    * `rsync -vaHP headers/x86_64-macos.<VERSION>-none/. headers/any-macos-any/.`
+5. Replace Zig's vendored Darwin headers:
+    * `rm -rf lib/libc/include/any-macos-any`
+    * `mv headers/any-macos-any lib/libc/include/any-macos-any`
+    * Analyze `git status` and make sure the result looks sensible.
+6. Update `MinimalDisplayName` in `lib/libc/darwin/SDKSettings.json` based on the Xcode SDK's `SDKSettings.json`.
+    * Only the `MinimalDisplayName` key-value pair is needed; it's used to embed the correct `LC_BUILD_VERSION` during Mach-O linking.
+7. Copy `$SDK_PATH/usr/lib/libSystem.tbd` to `lib/libc/darwin/libSystem.tbd`.
+8. Clean up after the tool: `rm -rf headers`
+9. Commit the results if all went well.
 
 ## MinGW-w64 (Windows)
 
