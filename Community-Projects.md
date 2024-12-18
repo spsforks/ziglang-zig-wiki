@@ -42,6 +42,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [scritcher](https://gitdab.com/luna/scritcher) - Glitch art scripting language.
 * [SDL Template](https://github.com/vbrusca/ZigSdlGameTemplate) - A bare bones game project template with SDL configured and ready to go.
 * [setup-zig](https://github.com/korandoru/setup-zig) - Set up a specific version of Zig environment on GitHub Actions.
+* [Sig](https://github.com/Syndica/sig) - A Solana validator client implementation written in Zig 
 * [sudokuinzig](https://github.com/user00e00/sudokuinzig) - A basic sudoku solver.
 * [tinyfx](https://github.com/shakesoda/tinyfx) - Mid-level OpenGL rendering library in C with Zig wrapper.
 * [TigerBeetle](https://github.com/coilhq/tigerbeetle) - A purpose built accounting database for high throughput, safety and durability.
