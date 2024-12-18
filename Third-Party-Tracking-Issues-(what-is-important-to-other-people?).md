@@ -28,3 +28,4 @@ This list is *unordered*. Please add new items to the **bottom**.
 * [@ityonemo](https://gist.github.com/ityonemo/266d8fc06bf75ed5953eb3844b26554e)
 * [Add example of third party integration of zig in a sandbox with Godot Engine](https://github.com/libriscv/libriscv/issues/221)
 * [zig-nds](https://codeberg.org/GalaxyShard/zig-nds/issues/1)
+* [Sig](https://github.com/Syndica/sig/issues/453)
