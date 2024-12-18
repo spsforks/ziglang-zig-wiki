@@ -406,8 +406,8 @@ TODO
     * You can optionally pass `--sysroot $SDK_PATH` to use a non-standard SDK path.
 4. Merge `aarch64` and `x86_64` headers:
     * `mkdir headers/any-macos-any`
-    * `rsync -vaHP headers/aarch64-macos.<VERSION>-none/. headers/any-macos-any/.`
-    * `rsync -vaHP headers/x86_64-macos.<VERSION>-none/. headers/any-macos-any/.`
+    * `rsync -vaHP headers/aarch64-macos.$LATEST_MACOS_VERSION-none/. headers/any-macos-any/.`
+    * `rsync -vaHP headers/x86_64-macos.$LATEST_MACOS_VERSION-none/. headers/any-macos-any/.`
 5. Replace Zig's vendored Darwin headers:
     * `rm -rf lib/libc/include/any-macos-any`
     * `mv headers/any-macos-any lib/libc/include/any-macos-any`
