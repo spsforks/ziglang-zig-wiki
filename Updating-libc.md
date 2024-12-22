@@ -402,7 +402,7 @@ TODO
 
 1. Update to the latest Xcode SDK.
 2. Add additional libc headers to `tools/macos-headers.c` if necessary.
-3. Run `zig run tools/fetch_them_macos_headers.zig -- fetch` to fetch headers from the latest, system-wide SDK into the `headers` directory.
+3. Use `zig run tools/fetch_them_macos_headers.zig` to fetch headers from the latest, system-wide SDK into the `headers` directory.
     * You can optionally pass `--sysroot $SDK_PATH` to use a non-standard SDK path.
 4. Merge `aarch64` and `x86_64` headers:
     * `mkdir headers/any-macos-any`
