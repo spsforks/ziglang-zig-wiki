@@ -29,3 +29,4 @@ This list is *unordered*. Please add new items to the **bottom**.
 * [Add example of third party integration of zig in a sandbox with Godot Engine](https://github.com/libriscv/libriscv/issues/221)
 * [zig-nds](https://codeberg.org/GalaxyShard/zig-nds/issues/1)
 * [Sig](https://github.com/Syndica/sig/issues/453)
+* [Jetzig](https://github.com/jetzig-framework/jetzig/issues/136)
