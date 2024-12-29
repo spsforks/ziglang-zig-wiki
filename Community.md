@@ -23,17 +23,17 @@ See the [Compiler development section](#compiler-development) (near the end of t
    - Moderators: [Felix Queißner](https://github.com/MasterQ32), [InKryption](https://github.com/InKryption), [Loris Cro](https://github.com/kristoff-it), [Agni](https://github.com/sin-ack), [Lee Cannon](https://github.com/leecannon), [Robin Voetter](https://github.com/Snektron), [Matt Knight](https://github.com/mattnite)
    - Rules:
      - See #info upon joining
-     - Follow [Discord's Community Guidelines](https://discord.com/new/guidelines)
+     - Follow [Discord's Community Guidelines](https://discord.com/guidelines)
  * [Zig Embedded Group](https://discord.gg/bbVRwX4KEf)
    - Moderators: [mattnite](https://github.com/mattnite), [MasterQ32](https://github.com/MasterQ32)
    - Rules:
      - Be kind and respectful,
-     - Follow [Discord's Community Guidelines](https://discord.com/new/guidelines)
+     - Follow [Discord's Community Guidelines](https://discord.com/guidelines)
  * [cod1r's Zig discord](https://discord.gg/yEBzfgHrNF)
    - Moderators: [cod1r](https://github.com/cod1r), [haze](https://github.com/haze)
    - Rules:
      - Be kind and respectful
-     - Follow [Discord's Community Guidelines](https://discord.com/new/guidelines)
+     - Follow [Discord's Community Guidelines](https://discord.com/guidelines)
 
 
 ## Discord (International)
