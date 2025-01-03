@@ -65,7 +65,7 @@ See the [Compiler development section](#compiler-development) (near the end of t
    - Admin: [BratishkaErik](https://github.com/BratishkaErik)
  * [Zig Telegram (Portuguese)](https://t.me/ziglang_br)
    - Owner: [Matheus C. França](https://github.com/kassane)
- * [Zig Telegram (Persian)](https://t.me/llf_iran)
+ * [Zig Telegram (Persian)](https://t.me/zig_fa)
    - Owner: [Mahdi Sharifi](https://github.com/devraymondsh)
  * [Zig Telegram (Uzbek)](https://t.me/ziglang_uz)
    - Owner: [yuri](https://github.com/katsuki-yuri)
