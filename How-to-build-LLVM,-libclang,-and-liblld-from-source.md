@@ -188,5 +188,5 @@ cd ../..
 ```
 
 Then add to your Zig CMake line that you got from the README.md:
-`-DCMAKE_PREFIX_PATH=$HOME/local/llvm19-debug` or `-DCMAKE_PREFIX_PATH=$HOME/local/llvm19-release`
+`-DCMAKE_PREFIX_PATH=$HOME/local/llvm19-debug` or `-DCMAKE_PREFIX_PATH=$HOME/local/llvm19-assert`
 depending on whether you want Debug or Release LLVM.
