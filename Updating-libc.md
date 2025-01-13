@@ -427,7 +427,7 @@ headers are already multi-architecture.
 git clone git://git.code.sf.net/p/mingw-w64/mingw-w64
 ```
 
-Check out the latest master branch commit.
+Check out and build the latest master branch commit.
 
 ```
 ZIGSRC=$HOME/Downloads/zig
@@ -435,9 +435,16 @@ rm -rf $ZIGSRC/lib/libc/include/any-windows-any /tmp/prefix
 cd mingw-w64-headers
 ./configure --prefix=/tmp/prefix --with-default-msvcrt=ucrt --with-libraries=winpthreads
 make install
+```
+
+Copy the headers:
+
+```
 rm -rf $ZIGSRC/lib/libc/include/any-windows-any
 mv /tmp/prefix/include $ZIGSRC/lib/libc/include/any-windows-any
 ```
+
+Note that we're currently manually excluding WinRT headers due to their huge size, so be sure to review `git status`.
 
 Next, navigate back to your Zig checkout and update the CRT files:
 
