@@ -103,6 +103,12 @@ in
 
 Then run `nix-shell` to enter a development shell with zig available.
 
+## OpenBSD
+
+```
+pkg_add zig
+```
+
 ## Ubuntu (snap)
 
 ```
