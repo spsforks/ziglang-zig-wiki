@@ -435,6 +435,7 @@ rm -rf $ZIGSRC/lib/libc/include/any-windows-any /tmp/prefix
 cd mingw-w64-headers
 ./configure --prefix=/tmp/prefix --with-default-msvcrt=ucrt --with-libraries=winpthreads
 make install
+rm -rf $ZIGSRC/lib/libc/include/any-windows-any
 mv /tmp/prefix/include $ZIGSRC/lib/libc/include/any-windows-any
 ```
 
