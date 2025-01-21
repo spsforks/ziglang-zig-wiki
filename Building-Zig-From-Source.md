@@ -36,7 +36,7 @@ This produces `stage3/bin/zig` which is the Zig compiler built by itself.
 
 ### For macOS + Homebrew
 ```sh
-brew install llvm lld
+brew install llvm lld cmake
 mkdir build
 cd build
 cmake .. -DZIG_STATIC_LLVM=ON -DZIG_STATIC_ZSTD=ON -DCMAKE_PREFIX_PATH="$(brew --prefix llvm@19);$(brew --prefix lld);$(brew --prefix zstd)"
