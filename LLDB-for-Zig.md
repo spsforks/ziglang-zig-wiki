@@ -30,5 +30,8 @@ If you will be using Zig's LLVM backend (again, not recommended with the LLDB fo
 ```
 type category enable zig.lang
 type category enable zig.std
+```
+If you will be debugging a Zig compiler built using Zig's LLVM backend (again, not recommended with the LLDB fork), you will also want this line:
+```
 type category enable zig.stage2
 ```
