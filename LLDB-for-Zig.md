@@ -8,7 +8,7 @@ To build the LLDB fork, make sure you have [prerequisites](https://lldb.llvm.org
 
 ```console
 $ cmake -G Ninja -B build -DLLVM_ENABLE_PROJECTS="clang;lldb" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DLLVM_ENABLE_ASSERTIONS=ON
-$ cmake --build --target lldb --target lldb-server
+$ cmake --build build --target lldb --target lldb-server
 ```
 
 (You may need to manually [configure dependencies](https://lldb.llvm.org/resources/build.html#optional-dependencies) if CMake can't find them.)
