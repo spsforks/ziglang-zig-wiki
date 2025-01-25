@@ -56,8 +56,8 @@ make install
 ### For NixOS
 
 ```sh
-# use explicit commit-hash if llvm 19 is not found i.e. nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/035f8c08.tar.gz
-nix-shell -p llvmPackages_19.clang llvmPackages_19.lld llvmPackages_19.libllvm cmake
+# use explicit commit-hash if llvm 19 is not found e.g. `nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/035f8c08.tar.gz ...`
+nix-shell -p llvmPackages_19.libllvm llvmPackages_19.lld llvmPackages_19.clang-unwrapped zstd libxml2 cmake
 mkdir build
 cd build
 cmake .. -DZIG_STATIC_LLVM=ON -DZIG_STATIC_ZSTD=ON 
