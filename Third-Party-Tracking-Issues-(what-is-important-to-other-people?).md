@@ -30,3 +30,4 @@ This list is *unordered*. Please add new items to the **bottom**.
 * [zig-nds](https://codeberg.org/GalaxyShard/zig-nds/issues/1)
 * [Sig](https://github.com/Syndica/sig/issues/453)
 * [Jetzig](https://github.com/jetzig-framework/jetzig/issues/136)
+* [uscope](https://github.com/jcalabro/uscope/issues/3)
