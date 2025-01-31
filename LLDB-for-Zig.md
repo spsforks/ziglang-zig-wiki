@@ -1,6 +1,6 @@
 [@jacobly0](https://github.com/jacobly0) maintains a fork of LLDB with Zig support: https://github.com/jacobly0/llvm-project/tree/lldb-zig
 
-This fork works best with Zig's self-hosted backends, i.e. `zig build-exe -fno-llvm -fno-lld ...`.
+This fork only contains changes for debugging programs compiled by Zig's self-hosted backends, i.e. `zig build-exe -fno-llvm ...`.
 
 ## Building
 
