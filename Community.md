@@ -95,7 +95,7 @@ See the [Compiler development section](#compiler-development) (near the end of t
 ## Revolt
 
  * [Zig Programming Language](https://rvlt.gg/zM0bnVNJ)
-   - Moderators: [Ali Chraghi](https://github.com/alichraghi)
+   - Moderators: [Ali Cheraghi](https://github.com/alichraghi)
 
 ## Slack
  * [ziglang.slack.com](https://join.slack.com/t/ziglang/shared_invite/zt-2t5c84dtz-VLkkveTO_tcejLnliesHmg)
