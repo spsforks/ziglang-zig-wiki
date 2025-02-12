@@ -105,11 +105,6 @@ See the [Compiler development section](#compiler-development) (near the end of t
    - Moderator: [Annie Herrmann](mailto:mail@anniiii.xyz)
    - Rules: Same as IRC
 
-
-## Shpong
- * [Zig programming language](https://shpong.com/zig)
-   - Rules: Same as IRC
-
 ## WhatsApp
  * [Zig Nigeria](https://chat.whatsapp.com/Cv6PA8uBoEB9BoxnDOpKQI)
    - Moderator: [Ayodeji Adeoti](mailto:adeoti.15.jude@gmail.com)
