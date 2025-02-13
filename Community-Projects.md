@@ -48,6 +48,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [TM35-Metronome](https://github.com/TM35-Metronome) - Tools for modifying and randomizing Pokémon games.
 * [tofurkey](https://github.com/blblack/tofurkey) - a tool for distributed sync of Linux TCP Fastopen key rotations
 * [Tzigame](https://sr.ht/~cnx/tzigame) - A collection of libraries for video game development in Zig.
+* [uscope](https://github.com/jcalabro/uscope) - A native, graphical debugger for Linux.
 * [uwm](https://github.com/MaFackler/uwm) - X11 Tiling window manager.
 * [vkwayland](https://github.com/kdchambers/vkwayland) - Reference application for Vulkan & Wayland.
 * [wazm](https://github.com/fengb/wazm) - wasm interpreter.
