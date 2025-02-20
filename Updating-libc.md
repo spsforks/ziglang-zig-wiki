@@ -473,7 +473,37 @@ Next, sync the content of the following directories into `lib/libc/wasi`:
 * `libc-bottom-half`
 * `libc-top-half`
 
-The `libc-bottom-half/headers/public` subdirectory should ignored, as its content was already copied to `lib/zig/libc/include/wasm-wasi-musl/wasi`.
+The `libc-bottom-half/headers/public` subdirectory should be ignored, as its content was already copied to `lib/zig/libc/include/wasm-wasi-musl/wasi`.
+
+Next, we want to deduplicate sources and headers with respect to upstream musl.
+
+The following commands should be helpful to find the obvious duplicates:
+
+```
+$ diff -qrs lib/libc/musl lib/libc/wasi/libc-top-half/musl | grep ".c are identical"
+$ diff -qrs lib/libc/musl lib/libc/wasi/libc-top-half/musl | grep ".h are identical"
+$ diff -qrs lib/libc/include/generic-musl lib/libc/include/wasm-wasi-musl | grep ".h are identical"
+```
+
+That third command should ideally print nothing. However, the first two will definitely give some false positives: As an example, consider `src/stdio/fputc.c` which includes `putc.h` *from the same directory*. Since `putc.h` has downstream edits in wasi-libc, this means that both files must stay, despite `fputc.c` otherwise being a duplicate. The same can be said for e.g. `src/internal/shgetc.h` which includes `stdio_impl.h`, which in turn has downstream edits.
+
+To help find these problematic internal headers and the files that include them, you can do something like (fish shell):
+
+```
+for hdr in $(git ls-files lib/libc/wasi/libc-top-half/musl/src | grep '\.h' | cut -d '/' -f 7-);
+    echo -e "\n$hdr"
+    grep -r "#include.*\"$(basename $hdr)\"" lib/libc/musl/src/$(dirname $hdr)
+end
+```
+
+You will also want to look at files that differ:
+
+```
+$ diff -qrs lib/libc/musl lib/libc/wasi/libc-top-half/musl | grep ".c differ"
+$ diff -qrs lib/libc/musl lib/libc/wasi/libc-top-half/musl | grep ".h differ"
+```
+
+In many cases, the differences may not be WASM/WASI-related; for example, it may just be the case that a file hasn't been updated from upstream musl in a while. However, if a file has any occurrences of `__wasilibc_unmodified_upstream`, you should pick the wasi-libc file. Similarly, if there are differences in symbol aliases (e.g. for large-file support), pick the wasi-libc file. Note that we don't do this step for public headers because differences in public headers, generally speaking, are part of the API/ABI.
 
 Finally, run the usual test suite and watch for regressions.
 
