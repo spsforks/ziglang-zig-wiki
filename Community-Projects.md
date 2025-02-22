@@ -11,8 +11,6 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [capy](https://github.com/capy-ui/capy) - Cross-platform library for easily making true native GUIs in Zig 
 * [charm](https://github.com/jedisct1/zig-charm) - A tiny, self-contained cryptography library, implementing authenticated encryption and keyed hashing.
 * [cova](https://github.com/00JCIV00/cova) - Commands, Options, Values, Arguments. A simple yet robust cross-platform command line argument parsing library for Zig.
-* [cZPeg](https://github.com/spadix0/cZPeg) - Compile-time parser generator in the spirit of LPeg, with regex support.
-* [didot](https://github.com/zenith391/didot) - High-level 3D engine written in Zig.
 * [dvui](https://github.com/david-vanderson/dvui) - Immediate Zig GUI for Apps and Games.
 * [embed-dir](https://hg.sr.ht/~dermetfan/embed-dir) - A small Zig library for embedding directory trees with `@embedFile`.
 * [flags](https://github.com/n0s4/flags) - An easy, cross-platfrom command line argument parsing library.
@@ -39,7 +37,6 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [scc](https://github.com/boyter/scc) - code line and complexity counter which has Zig support.
 * [scritcher](https://gitdab.com/luna/scritcher) - Glitch art scripting language.
 * [SDL Template](https://github.com/vbrusca/ZigSdlGameTemplate) - A bare bones game project template with SDL configured and ready to go.
-* [setup-zig](https://github.com/korandoru/setup-zig) - Set up a specific version of Zig environment on GitHub Actions.
 * [Sig](https://github.com/Syndica/sig) - A Solana validator client implementation written in Zig 
 * [sudokuinzig](https://github.com/user00e00/sudokuinzig) - A basic sudoku solver.
 * [tinyfx](https://github.com/shakesoda/tinyfx) - Mid-level OpenGL rendering library in C with Zig wrapper.
@@ -49,19 +46,14 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [tofurkey](https://github.com/blblack/tofurkey) - a tool for distributed sync of Linux TCP Fastopen key rotations
 * [Tzigame](https://sr.ht/~cnx/tzigame) - A collection of libraries for video game development in Zig.
 * [uscope](https://github.com/jcalabro/uscope) - A native, graphical debugger for Linux.
-* [uwm](https://github.com/MaFackler/uwm) - X11 Tiling window manager.
-* [vkwayland](https://github.com/kdchambers/vkwayland) - Reference application for Vulkan & Wayland.
-* [wazm](https://github.com/fengb/wazm) - wasm interpreter.
 * [yazap](https://github.com/PrajwalCH/yazap) - Command line argument parser for zig which supports flags, subcommand and nested subcommands out of the box.
 * [zalgebra](https://github.com/kooparse/zalgebra) - Linear algebra library for games and computer graphics.
 * [zenith](https://codeberg.org/zenith-editor/zenith) - Minimal text editor with familiar key bindings
 * [zerve](https://github.com/floscodes/zerve) - Simple framework for writing web services and web apps.
 * [zf](https://github.com/natecraddock/zf) - commandline fuzzy finder that prioritizes matches on filenames.
 * [zig-args](https://github.com/MasterQ32/zig-args) - Alternative command line parser, uses `struct` as argument template.
-* [zig-bench](https://github.com/Hejsil/zig-bench) - A simple benchmarking library.
 * [zig-clap](https://github.com/Hejsil/zig-clap) - A library for parsing command line arguments.
 * [zig-sdk](https://github.com/vezel-dev/zig-sdk) - An MSBuild SDK for building Zig, C, and C++ projects using the Zig compiler.
-* [ziget](https://github.com/marler8997/ziget) - Zig library/tool to request network assets (curl/wget in Zig).
 * [ZigGBA](https://github.com/wendigojaeger/ZigGBA) - Work in Progress SDK to write Game Boy Advance in Zig.
 * [Ziggy Pydust](https://pydust.fulcrum.so/latest/) - A framework for writing and packaging native Python extension modules written in Zig.
 * [zigimg](https://github.com/mlarouche/zigimg) - Library to read (and soon write) image files.
@@ -73,7 +65,6 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [zls](https://github.com/zigtools/zls) - A powerful language server for Zig, written in Zig.
 * [ztags](https://github.com/gpanders/ztags) - Generate `tags` files for Zig source code.
 * [zyg](https://github.com/Opioid/zyg) - Pathtracer written in Zig.
-* [zzz](https://github.com/gruebite/zzz) - A simple human readable data format.
 * [zigcat](https://github.com/abhizig2024/zigcat) - A Lightweight HTTP Web Server.
 * [zignal](https://github.com/bfactory-ai/zignal) - Image processing library.
 
