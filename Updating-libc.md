@@ -427,15 +427,15 @@ Check out and build the latest master branch commit:
 ```
 git clone git://git.code.sf.net/p/mingw-w64/mingw-w64
 cd mingw-w64/mingw-w64-headers
-./configure --host=x86_64-w64-mingw32 --prefix=$(pwd)/../build --with-default-msvcrt=ucrt && make install
-cd ..
-./configure --host=x86_64-w64-mingw32 --prefix=$(pwd)/build --with-default-msvcrt=ucrt --with-libraries=winpthreads && make install
+./configure --host=x86_64-w64-mingw32 --prefix=$(pwd)/../build && make install
+cd ../mingw-w64-libraries/winpthreads
+./configure --host=x86_64-w64-mingw32 --prefix=$(pwd)/../../build && make install-includeHEADERS
 ```
 
 Copy the headers:
 
 ```
-cd ../zig
+cd ../../../zig
 rm -rf lib/libc/include/any-windows-any
 mv ../mingw-w64/build/include lib/libc/include/any-windows-any
 ```
@@ -448,7 +448,7 @@ Next, update the CRT files:
 zig build update-mingw -Dmingw-src=../mingw-w64
 ```
 
-This only updates files that are already in `lib/libc/mingw`. If any new files need to be added, remember to update the file lists in `src/mingw.zig`.
+This only updates files that are already in `lib/libc/mingw`. If any new files need to be added, remember to update the file lists in `src/mingw.zig`. Likewise, remove any files that were removed upstream (you'll need to inspect `git log` for that).
 
 ## wasi-libc
 
