@@ -420,37 +420,35 @@ TODO
 
 ## MinGW-w64 (Windows)
 
-The process-headers tool is not needed for these headers because MinGW-w64
-headers are already multi-architecture.
+The process-headers tool is not needed for these headers because MinGW-w64 headers are already multi-architecture.
+
+Check out and build the latest master branch commit:
 
 ```
 git clone git://git.code.sf.net/p/mingw-w64/mingw-w64
-```
-
-Check out and build the latest master branch commit.
-
-```
-ZIGSRC=$HOME/Downloads/zig
-rm -rf $ZIGSRC/lib/libc/include/any-windows-any /tmp/prefix
-cd mingw-w64-headers
-./configure --prefix=/tmp/prefix --with-default-msvcrt=ucrt --with-libraries=winpthreads
-make install
+cd mingw-w64/mingw-w64-headers
+./configure --host=x86_64-w64-mingw32 --prefix=$(pwd)/../build --with-default-msvcrt=ucrt && make install
+cd ..
+./configure --host=x86_64-w64-mingw32 --prefix=$(pwd)/build --with-default-msvcrt=ucrt --with-libraries=winpthreads && make install
 ```
 
 Copy the headers:
 
 ```
-rm -rf $ZIGSRC/lib/libc/include/any-windows-any
-mv /tmp/prefix/include $ZIGSRC/lib/libc/include/any-windows-any
+cd ../zig
+rm -rf lib/libc/include/any-windows-any
+mv ../mingw-w64/build/include lib/libc/include/any-windows-any
 ```
 
 Note that we're currently manually excluding WinRT headers due to their huge size, so be sure to review `git status`.
 
-Next, navigate back to your Zig checkout and update the CRT files:
+Next, update the CRT files:
 
 ```
-zig build update-mingw -Dmingw-src=$HOME/Downloads/mingw-w64
+zig build update-mingw -Dmingw-src=../mingw-w64
 ```
+
+This only updates files that are already in `lib/libc/mingw`. If any new files need to be added, remember to update the file lists in `src/mingw.zig`.
 
 ## wasi-libc
 
