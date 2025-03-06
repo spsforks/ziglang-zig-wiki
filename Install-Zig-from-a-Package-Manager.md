@@ -83,6 +83,12 @@ pamac install zig
 mise install zig
 ```
 
+## NetBSD
+
+```
+pkgin in zig
+```
+
 
 ## NixOS
 
