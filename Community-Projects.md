@@ -16,6 +16,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [flags](https://github.com/n0s4/flags) - An easy, cross-platfrom command line argument parsing library.
 * [flow](https://github.com/neurocyte/flow) - Flow Control: a programmer's text editor
 * [Fundude](https://github.com/fengb/fundude) - Gameboy emulator running in wasm.
+* [Ghostty](https://github.com/ghostty-org/ghostty) - Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.
 * [Kiesel](https://codeberg.org/kiesel-js/kiesel) - A JavaScript engine written in Zig
 * [zig-learning](https://github.com/zouyee/zig-learning) - A bunch of links to blog posts, articles, videos, etc for learning Zig
 * [Lappland](https://github.com/alamlintang/lappland) - A dead simple diceware generator.
