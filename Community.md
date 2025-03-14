@@ -85,7 +85,7 @@ See the [Compiler development section](#compiler-development) (near the end of t
 
 ## Matrix / Element
 
- * [#zig:matrix.org](https://matrix.to/#/#zig:matrix.org)
+ * [#zig:tchncs.de](https://matrix.to/#/#zig:tchncs.de)
     - Moderators: [Josias](https://github.com/justjosias), [Simon A. Nielsen Knights](https://github.com/tauoverpi)
     - Rules: Same as IRC
 
