@@ -15,7 +15,7 @@ behave X and `zig cc` behaves Y, this is a sign of a different behavior that
 should be either fixed (a bug) or added to this wiki (an intentional design
 choice).
 
-## UBSAN and "SIGILL: Illegal Instruction"
+## UBSan and "SIGILL: Illegal Instruction"
 
 `zig cc` differs from "mainstream" compilers by [enabling UBSAN by
 default](https://github.com/ziglang/zig/issues/4830#issuecomment-605491606).
@@ -57,10 +57,6 @@ main.zig cc: for GNU/Linux 2.0.0, with debug_info, not stripped
 
 More context and reasoning
 [here](https://github.com/ziglang/zig/issues/11194#issuecomment-1071922540).
-
-## Default use of link-time-optimization (LTO)
-
-`zig cc` enables LTO by default, which can significantly affect the duration of the linking step. That can be avoided by passing `-fno-lto` to the CFLAGS at the expense of a lesser-optimized artifact.
 
 # How to see the differences between clang and zig cc?
 
