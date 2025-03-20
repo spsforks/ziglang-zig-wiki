@@ -49,6 +49,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [Tzigame](https://sr.ht/~cnx/tzigame) - A collection of libraries for video game development in Zig.
 * [uscope](https://github.com/jcalabro/uscope) - A native, graphical debugger for Linux.
 * [yazap](https://github.com/PrajwalCH/yazap) - Command line argument parser for zig which supports flags, subcommand and nested subcommands out of the box.
+* [YieArKUNGFUZig](https://github.com/six519/YieArKUNGFUZig) - A Yie Ar Kung-Fu clone created in Zig with raylib.
 * [zalgebra](https://github.com/kooparse/zalgebra) - Linear algebra library for games and computer graphics.
 * [zenith](https://codeberg.org/zenith-editor/zenith) - Minimal text editor with familiar key bindings
 * [zerve](https://github.com/floscodes/zerve) - Simple framework for writing web services and web apps.
