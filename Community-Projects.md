@@ -70,6 +70,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [zyg](https://github.com/Opioid/zyg) - Pathtracer written in Zig.
 * [zigcat](https://github.com/abhizig2024/zigcat) - A Lightweight HTTP Web Server.
 * [zignal](https://github.com/bfactory-ai/zignal) - Image processing library.
+* [zimdjson](https://github.com/ezequielramis/zimdjson) - Parsing gigabytes of JSON per second. Zig port of simdjson with fundamental features.
 
 If a project in the above list has been abandoned for over 6 months, you are welcome to edit this wiki and delete it from this list.
 
