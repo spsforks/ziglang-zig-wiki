@@ -18,7 +18,7 @@ pkgs.mkShell {
     qemu
     wasmtime
     zlib
-  ] ++ (with llvmPackages_17; [
+  ] ++ (with llvmPackages_19; [
     clang
     clang-unwrapped
     lld
@@ -57,7 +57,7 @@ Alternatively, you can use this sample `flake.nix`:
             qemu
             wasmtime
             zlib
-          ] ++ (with llvmPackages_18; [
+          ] ++ (with llvmPackages_19; [
             clang
             clang-unwrapped
             lld
@@ -77,7 +77,7 @@ Alternatively, you can use this sample `flake.nix`:
 
           nativeBuildInputs = with pkgs; [
             cmake
-          ] ++ (with llvmPackages_14; [
+          ] ++ (with llvmPackages_19; [
             libclang
             lld
             llvm
