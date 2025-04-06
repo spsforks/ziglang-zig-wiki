@@ -22,7 +22,7 @@ Next, git clone glibc.
 ```
 git clone git://sourceware.org/git/glibc.git
 cd glibc
-git checkout glibc-2.40 # the tag of the version to update to
+git checkout glibc-2.41 # the tag of the version to update to
 ```
 
 Assuming the path of that is `~/glibc`, make a new directory and go to it. Then run the Python commands, each of which uses all CPU cores and takes a long time. If any of them fail, look at the logs to find out why, correct it, and then start the command again. Unfortunately each command will delete its own previous progress and start over.
@@ -32,7 +32,7 @@ mkdir multi
 cd multi
 python3 ~/glibc/scripts/build-many-glibcs.py . checkout
 cd src/glibc
-git checkout glibc-2.40 # the tag of the version to update to
+git checkout glibc-2.41 # the tag of the version to update to
 cd -
 python3 ~/glibc/scripts/build-many-glibcs.py . host-libraries # took 51s with 32 CPU cores
 python3 ~/glibc/scripts/build-many-glibcs.py . compilers # took 2h11m with 64 CPU cores
