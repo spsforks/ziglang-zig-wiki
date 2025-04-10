@@ -36,20 +36,20 @@ This produces `stage3/bin/zig` which is the Zig compiler built by itself.
 
 ### For macOS + Homebrew
 ```sh
-brew install llvm lld cmake
+brew install llvm@20 lld@20 cmake
 mkdir build
 cd build
-cmake .. -DZIG_STATIC_ZSTD=ON -DCMAKE_PREFIX_PATH="$(brew --prefix llvm@19);$(brew --prefix lld);$(brew --prefix zstd)"
+cmake .. -DZIG_STATIC_ZSTD=ON -DCMAKE_PREFIX_PATH="$(brew --prefix llvm@20);$(brew --prefix lld@20);$(brew --prefix zstd)"
 make install
 ```
 
 ### For FreeBSD
 
 ```sh
-sudo pkg install -qyr FreeBSD devel/llvm19 devel/cmake archivers/zstd textproc/libxml2 archivers/lzma
+sudo pkg install -qyr FreeBSD devel/llvm20 devel/cmake archivers/zstd textproc/libxml2 archivers/lzma
 mkdir build
 cd build
-cmake .. -DZIG_STATIC_LLVM=ON -DCMAKE_PREFIX_PATH="/usr/local/llvm19;/usr/local"
+cmake .. -DZIG_STATIC_LLVM=ON -DCMAKE_PREFIX_PATH="/usr/local/llvm20;/usr/local"
 make install
 ```
 
