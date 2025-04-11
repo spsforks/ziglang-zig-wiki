@@ -51,7 +51,7 @@ list of files.
 - libcxx: additionally `cp $LLVM_SRC/libcxx/vendor/llvm/default_assertion_handler.in lib/libcxx/include/__assertion_handler`.
 - libcxx: retain the zig patch
 
-Update `tsan` to the latest `llvm-project/compiler-rt/tsan` directory. Only the
+Update `lib/libtsan` to the latest `llvm-project/compiler-rt/tsan` directory. Only the
 necessary files are copied. Update `src/libtsan.zig` to have a correct list of
 files.
 
