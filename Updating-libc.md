@@ -75,9 +75,13 @@ If you keep your glibc build artifacts, you can use it with `zig build test -fqe
 
 ```sh
 git clone git://git.musl-libc.org/musl
+cd musl
+git remote add -f alexrp https://github.com/alexrp/musl.git
 git checkout v1.2.5 # the tag of the version to update to
+git cherry-pick alexrp/hexagon # bring in Qualcomm's Hexagon port
 rm -rf obj/ && make DESTDIR=build-all/aarch64     install-headers ARCH=aarch64     prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/arm         install-headers ARCH=arm         prefix=/usr/local/musl
+rm -rf obj/ && make DESTDIR=build-all/hexagon     install-headers ARCH=hexagon     prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/i386        install-headers ARCH=i386        prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/loongarch64 install-headers ARCH=loongarch64 prefix=/usr/local/musl
 rm -rf obj/ && make DESTDIR=build-all/m68k        install-headers ARCH=m68k        prefix=/usr/local/musl
@@ -220,6 +224,7 @@ Next, cross-compile musl for all the supported architectures:
 mkdir -p build-all
 echo -e '#!/bin/sh\nzig cc -target aarch64-linux-musl $@' > $(pwd)/build-all/zcc-aarch64
 echo -e '#!/bin/sh\nzig cc -target arm-linux-musleabi $@' > $(pwd)/build-all/zcc-arm
+echo -e '#!/bin/sh\nzig cc -target hexagon-linux-musl $@' > $(pwd)/build-all/zcc-hexagon
 echo -e '#!/bin/sh\nzig cc -target x86-linux-musl $@' > $(pwd)/build-all/zcc-i386
 echo -e '#!/bin/sh\nzig cc -target loongarch64-linux-musl $@' > $(pwd)/build-all/zcc-loongarch64
 echo -e '#!/bin/sh\nzig cc -target mips-linux-musleabi $@' > $(pwd)/build-all/zcc-mips
@@ -241,6 +246,10 @@ make distclean && \
     make install
 make distclean && \
     ./configure --prefix=$(pwd)/build-all/arm --target=arm-linux-musleabi --disable-static AR="zig ar" CC="zcc-arm" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
+    make -j$(nproc) && \
+    make install
+make distclean && \
+    ./configure --prefix=$(pwd)/build-all/hexagon --target=hexagon-linux-musl --disable-static AR="zig ar" CC="zcc-hexagon" RANLIB="zig ranlib" CFLAGS="-rtlib=none" && \
     make -j$(nproc) && \
     make install
 make distclean && \
@@ -306,6 +315,7 @@ You should now have `libc.so` built for multiple architectures:
 andy@ark ~/src/musl ((v1.2.5))> find -name "libc.so"
 ./build-all/aarch64/lib/libc.so
 ./build-all/arm/lib/libc.so
+./build-all/hexagon/lib/libc.so
 ./build-all/i386/lib/libc.so
 ./build-all/loongarch64/lib/libc.so
 ./build-all/mips/lib/libc.so
