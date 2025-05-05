@@ -57,7 +57,7 @@ mv hdrs/* ../lib/libc/include/
 
 Inspect `git status` and make sure the changes look good. Make a commit with only the updated glibc headers in it.
 
-Next, use [glibc-abi-tool](https://github.com/ziglang/glibc-abi-tool/) to update the `lib/libc/glibc/abilists` file. The instructions for how to do that are in the README.
+Next, use [libc-abi-tools](https://github.com/ziglang/libc-abi-tools/tree/main/glibc) to update the `lib/libc/glibc/abilists` file. The instructions for how to do that are in the README.
 
 Finally, update the rest of the files in `lib/libc/glibc/` besides `abilists`, to match the new glibc version, using the tool:
 
