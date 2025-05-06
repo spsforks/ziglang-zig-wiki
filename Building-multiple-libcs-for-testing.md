@@ -28,7 +28,8 @@ This should take around 5-10 minutes:
 ```bash
 git clone https://github.com/alexrp/musl.git
 cd musl
-git checkout hexagon # Tracks the latest musl release with Hexagon patches from: https://github.com/quic/musl
+# Tracks the latest musl release with Hexagon patches from: https://github.com/quic/musl
+git checkout hexagon
 # Workaround for: https://www.openwall.com/lists/musl/2025/01/24/1
 sed -i 's/\tbrasl %r14, __tls_get_addr/.hidden __tls_get_addr\n\tbrasl %r14, __tls_get_addr/' src/thread/s390x/__tls_get_offset.s
 mkdir build
