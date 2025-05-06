@@ -63,8 +63,6 @@ for triple in arm-linux-musleabi \
               x86_64-linux-musl; do
     echo -e '#!/bin/sh\nzig cc -target '$triple' $@' > zcc-$triple
 done
-# Workaround for: https://github.com/ziglang/zig/issues/19342
-echo -e '#!/bin/sh\nzig cc -target x86-linux-musl -Wl,-z,notext $@' > zcc-x86-linux-musl
 chmod +x zcc-*
 for zcc in $(echo zcc-* | sort); do
     target=${zcc#zcc-}
@@ -79,4 +77,4 @@ for zcc in $(echo zcc-* | sort); do
 done
 ```
 
-Note that `x86_64-linux-muslx32` is currently broken.
+Note that `x86-linux-musl` and `x86_64-linux-muslx32` are currently broken.
