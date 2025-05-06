@@ -69,7 +69,7 @@ for zcc in $(echo zcc-* | sort); do
     target=${target/x86-/i386-}
     target=${target/thumb-/arm-}
     target=${target/thumbeb-/armeb-}
-    ../configure --prefix=$HOME/.local/libc/${zcc#zcc-} --syslibdir=$HOME/.local/libc/${zcc#zcc-}/lib --target=$target AR="zig ar" CC=$PWD/$zcc RANLIB="zig ranlib" && \
+    ../configure --prefix=$HOME/.local/libc/${zcc#zcc-} --syslibdir=$HOME/.local/libc/${zcc#zcc-}/lib --target=$target --enable-debug AR="zig ar" CC=$PWD/$zcc RANLIB="zig ranlib" && \
         rm -f conf*-*-*.o && \
         make clean && \
         make -j $(nproc) && \
