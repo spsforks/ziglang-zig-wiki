@@ -398,7 +398,248 @@ zig run tools/update-linux-headers.zig -- --search-path ~/Downloads/linux/dest -
 
 ## FreeBSD
 
-TODO
+Start by cloning the FreeBSD tree:
+
+```bash
+git clone https://github.com/freebsd/freebsd-src.git
+cd freebsd-src
+git checkout release/14.2.0
+```
+
+Set up the build environment:
+
+```bash
+rm -rf build && mkdir build
+rm -rf sysroot && mkdir sysroot
+rm -f src.conf && touch src.conf
+```
+
+Bootstrap `bmake` and print the list of targets supported in this release:
+
+```bash
+MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py --bootstrap-toolchain targets
+```
+
+You can try using these settings in `src.conf` to cut down the build times a bit:
+
+```make
+WITHOUT_ACCT=
+WITHOUT_ACPI=
+WITHOUT_APM=
+WITHOUT_AT=
+WITHOUT_AUDIT=
+WITHOUT_AUTOFS=
+WITHOUT_BHYVE=
+WITHOUT_BLACKLIST=
+WITHOUT_BOOT=
+WITHOUT_BOOTPARAMD=
+WITHOUT_BOOTPD=
+WITHOUT_BSDINSTALL=
+WITHOUT_BSD_CPIO=
+WITHOUT_BSNMP=
+WITHOUT_BZIP2=
+WITHOUT_CALENDAR=
+WITHOUT_CAROOT=
+WITHOUT_CCD=
+WITHOUT_CPP=
+WITHOUT_CXGBETOOL=
+WITHOUT_DEBUG_FILES=
+WITHOUT_DIALOG=
+WITHOUT_DICT=
+WITHOUT_DOCCOMPRESS=
+WITHOUT_DTRACE=
+WITHOUT_EE=
+WITHOUT_EFI=
+WITHOUT_EXAMPLES=
+WITHOUT_FDT=
+WITHOUT_FILE=
+WITHOUT_FINGER=
+WITHOUT_FLOPPY=
+WITHOUT_FORMAT_EXTENSIONS=
+WITHOUT_FORTH=
+WITHOUT_FREEBSD_UPDATE=
+WITHOUT_FTP=
+WITHOUT_GAMES=
+WITHOUT_GH_BC=
+WITHOUT_GNU_DIFF=
+WITHOUT_GPIO=
+WITHOUT_GSSAPI=
+WITHOUT_HAST=
+WITHOUT_HTML=
+WITHOUT_HYPERV=
+WITHOUT_INETD=
+WITHOUT_IPFW=
+WITHOUT_IPSEC_SUPPORT=
+WITHOUT_ISCSI=
+WITHOUT_JAIL=
+WITHOUT_KDUMP=
+WITHOUT_KVM=
+WITHOUT_LEGACY_CONSOLE=
+WITHOUT_LIB32=
+WITHOUT_LLD=
+WITHOUT_LLDB=
+WITHOUT_LLVM_CXXFILT=
+WITHOUT_LOADER_GELI=
+WITHOUT_LOADER_KBOOT=
+WITHOUT_LOADER_LUA=
+WITHOUT_LOADER_OFW=
+WITHOUT_LOADER_PXEBOOT=
+WITHOUT_LOADER_UBOOT=
+WITHOUT_LOADER_ZFS=
+WITHOUT_LOCALES=
+WITHOUT_LOCATE=
+WITHOUT_LPR=
+WITHOUT_LS_COLORS=
+WITHOUT_MAIL=
+WITHOUT_MAKE=
+WITHOUT_MAN=
+WITHOUT_MANCOMPRESS=
+WITHOUT_MANSPLITPKG=
+WITHOUT_MLX5TOOL=
+WITHOUT_NETCAT=
+WITHOUT_NETLINK=
+WITHOUT_NLS=
+WITHOUT_NS_CACHING=
+WITHOUT_NTP=
+WITHOUT_NUAGEINIT=
+WITHOUT_OPENMP=
+WITHOUT_OPENSSL=
+WITHOUT_PAM_SUPPORT=
+WITHOUT_PIE=
+WITHOUT_PMC=
+WITHOUT_PPP=
+WITHOUT_QUOTAS=
+WITHOUT_RADIUS_SUPPORT=
+WITHOUT_RBOOTD=
+WITHOUT_RELRO=
+WITHOUT_RESCUE=
+WITHOUT_ROUTED=
+WITHOUT_SCTP_SUPPORT=
+WITHOUT_SERVICESDB=
+WITHOUT_SETUID_LOGIN=
+WITHOUT_SHAREDOCS=
+WITHOUT_SOURCELESS=
+WITHOUT_SPLIT_KERNEL_DEBUG=
+WITHOUT_SSP=
+WITHOUT_STATS=
+WITHOUT_SYSCONS=
+WITHOUT_SYSTEM_COMPILER=
+WITHOUT_SYSTEM_LINKER=
+WITHOUT_TALK=
+WITHOUT_TCP_WRAPPERS=
+WITHOUT_TCSH=
+WITHOUT_TELNET=
+WITHOUT_TESTS=
+WITHOUT_TEXTPROC=
+WITHOUT_TFTP=
+WITHOUT_UNBOUND=
+WITHOUT_USB_GADGET_EXAMPLES=
+WITHOUT_UTMPX=
+WITHOUT_VI=
+WITHOUT_VT=
+WITHOUT_WARNS=
+WITHOUT_WERROR=
+WITHOUT_WIRELESS=
+WITHOUT_WPA_SUPPLICANT_EAPOL=
+WITHOUT_ZONEINFO=
+```
+
+But note that non-default options like these are not tested frequently, so you may run into build errors. In that case, just clear `src.conf` and do a regular build.
+
+For each `TARGET`/`TARGET_ARCH` pair, set up a sysroot and install libc in it (this will take a very long time):
+
+```bash
+mkdir -p sysroot/amd64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=amd64 TARGET_ARCH=amd64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=amd64 TARGET_ARCH=amd64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/amd64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=amd64 TARGET_ARCH=amd64
+```
+
+```bash
+mkdir -p sysroot/aarch64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=arm64 TARGET_ARCH=aarch64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=arm64 TARGET_ARCH=aarch64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/aarch64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=arm64 TARGET_ARCH=aarch64
+```
+
+```bash
+mkdir -p sysroot/armv7 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=arm TARGET_ARCH=armv7 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=arm TARGET_ARCH=armv7 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/armv7 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=arm TARGET_ARCH=armv7
+```
+
+```bash
+mkdir -p sysroot/i386 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=i386 TARGET_ARCH=i386 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=i386 TARGET_ARCH=i386 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/i386 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=i386 TARGET_ARCH=i386
+```
+
+```bash
+mkdir -p sysroot/powerpc && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc
+```
+
+```bash
+mkdir -p sysroot/powerpc64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64
+```
+
+```bash
+mkdir -p sysroot/powerpc64le && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64le SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64le SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc64le && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64le
+```
+
+```bash
+mkdir -p sysroot/riscv64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/riscv64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64
+```
+
+Remove headers that are not related to the libraries we care about:
+
+```bash
+rm -rf sysroot/*/usr/include/bsm
+rm -rf sysroot/*/usr/include/gssapi
+rm -rf sysroot/*/usr/include/teken
+```
+
+It's known that we currently ship more headers that could be removed, but doing so will unfortunately require extensive fine-grained analysis of hundreds of headers. This is a result of FreeBSD not having a clear separation between kernel and userspace headers like Linux, as well as shipping many headers with declarations that are seemingly not defined anywhere.
+
+Make sure that `tools/process_headers.zig` has up-to-date target information based on the steps you took above. Then collect the headers from the sysroots you just created:
+
+```bash
+zig run tools/process_headers.zig -- --search-path ../freebsd-src/sysroot --out hdrs --abi freebsd
+```
+
+Inspect the `hdrs` directory that the tool just created. If it looks good, then move the headers into place:
+
+```bash
+rm -rf lib/libc/include/generic-freebsd $(find lib/libc/include -name "*-freebsd-*")
+mv hdrs/* lib/libc/include
+```
+
+Make sure to inspect the diff and preserve any Zig patches to the headers.
+
+Update the libc startup code:
+
+```bash
+zig run tools/update_freebsd_libc.zig -- ../freebsd-src/sysroot .
+```
+
+Make sure to inspect the diff and preserve any Zig patches to the code.
+
+If any new files appeared in the upstream startup code, check if they need to be added to Zig.
+
+Use [libc-abi-tools](https://github.com/ziglang/libc-abi-tools/tree/main/freebsd) to update the `lib/libc/freebsd/abilists` file. The instructions for how to do that are in the README.
 
 ## OpenBSD
 
