@@ -590,18 +590,13 @@ mkdir -p sysroot/powerpc64 && \
 ```
 
 ```bash
-mkdir -p sysroot/powerpc64le && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64le SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64le SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc64le && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64le
-```
-
-```bash
 mkdir -p sysroot/riscv64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/riscv64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64
 ```
+
+(`powerpc64le` is omitted because it has identical headers and symbols to `powerpc64`.)
 
 Remove headers that are not related to the libraries we care about:
 
