@@ -172,7 +172,7 @@ index 3ad88b35..e1c6e55e 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -40,11 +40,11 @@ IMPH = $(addprefix $(srcdir)/, src/internal/stdio_impl.h src/internal/pthread_im
-
+ 
  LDFLAGS =
  LDFLAGS_AUTO =
 -LIBCC = -lgcc
@@ -190,12 +190,12 @@ index bc9fbe48..fe86ba5c 100755
  # runtime library; implementation error is also a possibility.
 -tryldflag LDFLAGS_AUTO -Wl,--no-undefined
 +#tryldflag LDFLAGS_AUTO -Wl,--no-undefined
-
+ 
  # Avoid exporting symbols from compiler runtime libraries. They
  # should be hidden anyway, but some toolchains including old gcc
 @@ -615,13 +615,13 @@ tryldflag LDFLAGS_AUTO -Wl,--exclude-libs=ALL
  tryldflag LDFLAGS_AUTO -Wl,--dynamic-list="$srcdir/dynamic.list"
-
+ 
  # Find compiler runtime library
 -test -z "$LIBCC" && tryldflag LIBCC -lgcc && tryldflag LIBCC -lgcc_eh
 -test -z "$LIBCC" && tryldflag LIBCC -lcompiler_rt
@@ -211,7 +211,7 @@ index bc9fbe48..fe86ba5c 100755
 +#test -z "$LIBCC" && try_libcc=`$CC -print-file-name=libpcc.a 2>/dev/null` \
 +#                 && tryldflag LIBCC "$try_libcc"
 +#printf "using compiler runtime libraries: %s\n" "$LIBCC"
-
+ 
  # Figure out arch variants for archs with variants
  SUBARCH=
 ```
