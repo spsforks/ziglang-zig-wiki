@@ -171,7 +171,7 @@ diff --git a/Makefile b/Makefile
 index 3ad88b35..e1c6e55e 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -40,11 +40,11 @@ IMPH = $(addprefix $(srcdir)/, src/internal/stdio_impl.h src/internal/pthread_im
+@@ -40,7 +40,7 @@ IMPH = $(addprefix $(srcdir)/, src/internal/stdio_impl.h src/internal/pthread_im
  
  LDFLAGS =
  LDFLAGS_AUTO =
