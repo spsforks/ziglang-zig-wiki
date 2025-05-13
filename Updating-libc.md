@@ -626,7 +626,7 @@ Make sure to inspect the diff and preserve any Zig patches to the headers.
 Update the libc startup code:
 
 ```bash
-zig run tools/update_freebsd_libc.zig -- ../freebsd-src/sysroot .
+zig run tools/update_freebsd_libc.zig -- ../freebsd-src .
 ```
 
 Make sure to inspect the diff and preserve any Zig patches to the code.
