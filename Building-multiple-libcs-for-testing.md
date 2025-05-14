@@ -79,3 +79,11 @@ done
 ```
 
 Note that `x86-linux-musl` and `x86_64-linux-muslx32` are currently broken.
+
+## FreeBSD
+
+TODO
+
+## NetBSD
+
+TODO
