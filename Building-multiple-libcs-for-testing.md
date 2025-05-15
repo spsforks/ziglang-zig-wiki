@@ -66,11 +66,11 @@ for triple in arm-linux-musleabi \
 done
 chmod +x zcc-*
 for zcc in $(echo zcc-* | sort); do
+    prefix=$HOME/.local/libc/${zcc#zcc-}
     target=${zcc#zcc-}
     target=${target/x86-/i386-}
     target=${target/thumb-/arm-}
     target=${target/thumbeb-/armeb-}
-    prefix=$HOME/.local/libc/${zcc#zcc-}
     ../configure --prefix=$prefix --bindir=$prefix/usr/bin --includedir=$prefix/usr/include --libdir=$prefix/usr/lib --syslibdir=$prefix/lib --target=$target --enable-debug AR="zig ar" CC=$PWD/$zcc RANLIB="zig ranlib" && \
         rm -f conf*-*-*.o && \
         make clean && \
