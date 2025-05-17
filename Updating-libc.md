@@ -635,13 +635,203 @@ If any new files appeared in the upstream startup code, check if they need to be
 
 Use [libc-abi-tools](https://github.com/ziglang/libc-abi-tools/tree/main/freebsd) to update the `lib/libc/freebsd/abilists` file. The instructions for how to do that are in the README.
 
-## OpenBSD
-
-TODO
-
 ## NetBSD
 
-TODO
+Start by checking out the NetBSD tree:
+
+```bash
+cvs -d anoncvs@anoncvs.netbsd.org:/cvsroot checkout -d netbsd-src -r netbsd-10-1-RELEASE -P src
+cd netbsd-src
+```
+
+Now find something to do for the next hour or two. While you do that something, you might take a moment to reflect on how blessed we all are for having software like Git.
+
+Once that's over, apply this patch to the build system:
+
+```bash
+patch build.sh -p0 -u << 'EOF'
+diff --git a/build.sh b/build.sh
+index ca3971b3e84c..5aad01f0ea84 100755
+--- a/build.sh
++++ b/build.sh
+@@ -570,6 +570,7 @@ initdefaults()
+ 
+ 	# do_{operation}=true if given operation is requested.
+ 	#
++	do_zig=false
+ 	do_expertmode=false
+ 	do_rebuildmake=false
+ 	do_removedirs=false
+@@ -1535,6 +1536,7 @@ parseoptions()
+ 			op=distribution
+ 			;;
+ 
++		zig|\
+ 		build|\
+ 		cleandir|\
+ 		distribution|\
+@@ -2253,6 +2255,67 @@ make_in_dir()
+ 	    bomb "Failed to cd back to \"${TOP}\""
+ }
+ 
++buildzig()
++{
++	if [ "${MKOBJDIRS}" != "no" ]; then
++		${runcmd} "${makewrapper}" ${parallel} obj ||
++		    bomb "Failed to make obj"
++	fi
++
++	if [ "${MKUPDATE}" = "no" ]; then
++		make_in_dir lib cleandir
++	fi
++
++	make_in_dir . do-distrib-dirs
++
++	make_in_dir . includes-include
++	make_in_dir . includes-sys
++
++	make_in_dir lib/csu includes
++	make_in_dir external/gpl3/gcc/usr.bin/include includes
++	make_in_dir external/gpl3/gcc/lib/libgcc/libgcc includes
++	make_in_dir external/gpl3/gcc/lib/libgcc/libgcc_s includes
++	make_in_dir external/gpl3/gcc/lib/libstdc++-v3 includes
++	make_in_dir lib/libc includes
++	make_in_dir lib/libm includes
++	make_in_dir lib/libpthread includes
++	make_in_dir lib/librt includes
++	make_in_dir lib/libutil includes
++	make_in_dir external/bsd/elftoolchain/common includes
++	make_in_dir external/bsd/elftoolchain/lib/libelf includes
++	make_in_dir lib/libexecinfo includes
++	make_in_dir libexec/ld.elf_so includes
++
++	make_in_dir lib/csu dependall
++	make_in_dir lib/csu install
++	make_in_dir external/gpl3/gcc/usr.bin/include dependall
++	make_in_dir external/gpl3/gcc/usr.bin/include install
++	make_in_dir external/gpl3/gcc/lib/libgcc/libgcc dependall
++	make_in_dir external/gpl3/gcc/lib/libgcc/libgcc install
++	make_in_dir external/gpl3/gcc/lib/libgcc/libgcc_s dependall
++	make_in_dir external/gpl3/gcc/lib/libgcc/libgcc_s install
++	make_in_dir lib/libc dependall
++	make_in_dir lib/libc install
++	make_in_dir lib/libm dependall
++	make_in_dir lib/libm install
++	make_in_dir lib/libpthread dependall
++	make_in_dir lib/libpthread install
++	make_in_dir lib/librt dependall
++	make_in_dir lib/librt install
++	make_in_dir lib/libutil dependall
++	make_in_dir lib/libutil install
++	make_in_dir external/bsd/elftoolchain/common dependall
++	make_in_dir external/bsd/elftoolchain/common install
++	make_in_dir external/bsd/elftoolchain/lib/libelf dependall
++	make_in_dir external/bsd/elftoolchain/lib/libelf install
++	make_in_dir lib/libexecinfo dependall
++	make_in_dir lib/libexecinfo install
++	make_in_dir libexec/ld.elf_so dependall
++	make_in_dir libexec/ld.elf_so install
++
++	statusmsg "zig built"
++}
++
+ buildtools()
+ {
+ 	if [ "${MKOBJDIRS}" != no ]
+@@ -2871,6 +2934,10 @@ main()
+ 	do
+ 		case "${op}" in
+ 
++		zig)
++			buildzig
++			;;
++
+ 		makewrapper)
+ 			# no-op
+ 			;;
+EOF
+```
+
+Print the list of architectures supported in this release:
+
+```bash
+./build.sh list-arch
+```
+
+Note that not all ports are actually [supported](https://www.netbsd.org/ports) - for example, `riscv` at the time of writing. Omit those in the next step.
+
+Make sure to pick the most 'generic' port for a given architecture. Then, for each selected port, set up a sysroot and install libc in it (this will take a while):
+
+```bash
+./build.sh -U -j $(nproc) -m alpha -T obj/tools/alpha -D obj/sysroot/alpha cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m amd64 -T obj/tools/amd64 -D obj/sysroot/amd64 cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbarm64-el -T obj/tools/evbarm64 -D obj/sysroot/evbarm64 cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbarmv7-el -T obj/tools/evbarmv7 -D obj/sysroot/evbarmv7 cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbarmv7hf-el -T obj/tools/evbarmv7hf -D obj/sysroot/evbarmv7hf cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbppc -T obj/tools/evbppc -D obj/sysroot/evbppc cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbppc -V MKSOFTFLOAT=yes -T obj/tools/evbppcsf -D obj/sysroot/evbppcsf cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbsh3-el -T obj/tools/evbsh3 -D obj/sysroot/evbsh3 cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbsh3-el -V MKSOFTFLOAT=yes -T obj/tools/evbsh3sf -D obj/sysroot/evbsh3sf cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m hppa -T obj/tools/hppa -D obj/sysroot/hppa cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m i386 -T obj/tools/i386 -D obj/sysroot/i386 cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m mac68k -T obj/tools/mac68k -D obj/sysroot/mac68k cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m mac68k -V MKSOFTFLOAT=yes -T obj/tools/mac68ksf -D obj/sysroot/mac68ksf cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbmips-eb -T obj/tools/evbmips -D obj/sysroot/evbmips cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbmips-eb -V MKSOFTFLOAT=yes -T obj/tools/evbmipssf -D obj/sysroot/evbmipssf cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbmips64-eb -T obj/tools/evbmips64 -D obj/sysroot/evbmips64 cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m evbmipsn64-eb -T obj/tools/evbmipsn64 -D obj/sysroot/evbmipsn64 cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m sparc -T obj/tools/sparc -D obj/sysroot/sparc cleandir tools zig cleandir
+./build.sh -U -j $(nproc) -m sparc64 -T obj/tools/sparc64 -D obj/sysroot/sparc64 cleandir tools zig cleandir
+```
+
+(Only one endian is built per port because the headers and symbols are identical in both.)
+
+Remove headers that are not related to the libraries we care about:
+
+```bash
+rm -rf obj/sysroot/*/usr/include/g++
+rm -rf obj/sysroot/*/usr/include/gcc-*
+```
+
+It's known that we currently ship more headers that could be removed, but doing so will unfortunately require extensive fine-grained analysis of hundreds of headers. This is partially a result of NetBSD not having a clear separation between kernel and userspace headers like Linux.
+
+Remove some broken symlinks left over by the build system:
+
+```bash
+rm -f obj/sysroot/*/usr/include/sys/soundcard.h
+rm -f obj/sysroot/*/usr/libexec/ld.elf_so
+```
+
+Create a copy of all sysroots with symlinks replaced by copies:
+
+```bash
+cp -L -r obj/sysroot obj/sysroot.cp
+```
+
+Make sure that `tools/process_headers.zig` has up-to-date target information based on the steps you took above. Then collect the headers from the sysroots you just created:
+
+```bash
+zig run tools/process_headers.zig -- --search-path ../netbsd-src/obj/sysroot.cp --out hdrs --abi netbsd
+```
+
+Inspect the `hdrs` directory that the tool just created. If it looks good, then move the headers into place:
+
+```bash
+rm -rf lib/libc/include/generic-netbsd $(find lib/libc/include -name "*-netbsd-*")
+mv hdrs/* lib/libc/include
+```
+
+Update the libc startup code:
+
+```bash
+zig run tools/update_netbsd_libc.zig -- ../netbsd-src .
+```
+
+Make sure to inspect the diff and preserve any Zig patches to the code.
+
+If any new files appeared in the upstream startup code, check if they need to be added to Zig.
+
+Use [libc-abi-tools](https://github.com/ziglang/libc-abi-tools/tree/main/netbsd) to update the `lib/libc/netbsd/abilists` file. The instructions for how to do that are in the README.
 
 ## Darwin
 
