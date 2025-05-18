@@ -80,7 +80,7 @@ for zcc in $(echo zcc-* | sort); do
 done
 ```
 
-Note that `x86_64-linux-muslx32` is currently broken.
+Note that `x86_64-linux-muslx32` is [currently broken](https://github.com/llvm/llvm-project/issues/140465).
 
 ## FreeBSD
 
