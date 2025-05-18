@@ -61,6 +61,7 @@ for triple in arm-linux-musleabi \
               riscv32-linux-musl \
               riscv64-linux-musl \
               s390x-linux-musl \
+              x86-linux-musl \
               x86_64-linux-musl; do
     echo -e '#!/bin/sh\nzig cc -target '$triple' $@' > zcc-$triple
 done
@@ -79,7 +80,7 @@ for zcc in $(echo zcc-* | sort); do
 done
 ```
 
-Note that `x86-linux-musl` and `x86_64-linux-muslx32` are currently broken.
+Note that `x86_64-linux-muslx32` is currently broken.
 
 ## FreeBSD
 
