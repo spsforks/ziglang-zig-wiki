@@ -26,7 +26,7 @@ mv install/glibcs/* $HOME/.local/libc
 This should take around 5-10 minutes:
 
 ```bash
-git clone https://github.com/alexrp/musl.git
+git clone https://codeberg.org/alexrp/musl.git
 cd musl
 # Tracks the latest musl release with Hexagon patches from: https://github.com/quic/musl
 git checkout hexagon
