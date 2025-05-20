@@ -76,7 +76,7 @@ If you keep your glibc build artifacts, you can use it with `zig build test -fqe
 ```sh
 git clone git://git.musl-libc.org/musl
 cd musl
-git remote add -f alexrp https://github.com/alexrp/musl.git
+git remote add -f alexrp https://codeberg.org/alexrp/musl.git
 git checkout v1.2.5 # the tag of the version to update to
 git cherry-pick alexrp/hexagon # bring in Qualcomm's Hexagon port
 rm -rf obj/ && make DESTDIR=build-all/aarch64     install-headers ARCH=aarch64     prefix=/usr/local/musl
