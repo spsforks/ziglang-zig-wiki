@@ -31,6 +31,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [Mini Pixel](https://github.com/fabioarnold/MiniPixel) - A tiny pixel art editor.
 * [nanovg-zig](https://github.com/fabioarnold/nanovg-zig) - Rewrite of NanoVG in Zig.
 * [ncdu](https://dev.yorhel.nl/ncdu) - NCurses Disk Usage.
+* [neue](https://sr.ht/~gracen/neue) - (currently pre-alpha) A suite of tools for working with fonts written in Zig.
 * [oxid](https://github.com/dbandstra/oxid) - arcade-style game where you fight waves of monsters in a fixed-screen maze.
 * [pluto](https://github.com/SamTebbs33/pluto) - An x86 kernel, with plans to port it to x86_64, arm and aarch64.
 * [PrismJS](https://github.com/PrismJS/prism) - JavaScript based syntax highlighting for web pages supports Zig.
