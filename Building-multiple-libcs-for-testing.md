@@ -21,6 +21,8 @@ mkdir -p $HOME/.local/libc
 mv install/glibcs/* $HOME/.local/libc
 ```
 
+Note that `m68k-linux-gnu-coldfire-soft` in the `compilers` step tends to fail in some glibc versions. If this happens, just pass `--exclude m68k-linux-gnu-coldfire-soft` in the `glibcs` step.
+
 ## musl
 
 This should take around 5-10 minutes:
