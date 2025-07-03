@@ -158,6 +158,10 @@ Moderators and rules here are governed by Stack Overflow.
    - OLD Designs (https://teespring.com/stores/wilsons-store-5)
    - Profits support Zig (@andrewrk: I confirm this)
 
+## MAX
+ * [Zig (Russian)](https://max.ru/join/22ertAE9dW5hIelAlVta988HPkLHYJrodNV_KXif0uk)
+   - Owner: [Nickolay Chistov](https://github.com/nchistov)
+
 ## Streams
 
 ### SHOWTIME
