@@ -65,7 +65,7 @@ See the [Compiler development section](#compiler-development) (near the end of t
    - Owner: [Samuel Bonilla](https://github.com/SamuelBonilla)
  * [Zig 中文社区 (Chinese)](https://t.me/ZigChinese)
    - Owner: [LemonHX](https://github.com/lemonhx)
- * [Zig Programming Language Telegram (Russian-speaking)](https://t.me/ziglang_ru)
+ * [Zig Telegram (Russian-speaking)](https://t.me/ziglang_ru)
    - Admin: [BratishkaErik](https://github.com/BratishkaErik)
  * [Zig Telegram (Portuguese)](https://t.me/ziglang_br)
    - Owner: [Matheus C. França](https://github.com/kassane)
