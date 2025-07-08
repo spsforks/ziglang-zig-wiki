@@ -145,12 +145,6 @@ See the [Compiler development section](#compiler-development) (near the end of t
 
 Moderators and rules here are governed by Stack Overflow.
 
-## Lemmy
- * [lemm.ee](https://lemm.ee/c/zig)
-   - Moderators:
-     - [@cryptocode](https://github.com/cryptocode)
-   - [Scope and rules](https://lemm.ee/post/5467616)
-
 ## Merchandise
 
  * [Teespring Store run by @wilsonk](https://teespring.com/stores/wilsons-store-12)
