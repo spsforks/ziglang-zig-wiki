@@ -1,5 +1,15 @@
 # Contributing
 
+## Strict No LLM / No AI Policy
+
+[No LLMs for issues](https://github.com/ziglang/zig/wiki/Writing-Issues-with-Copilot-and-Other-LLMs)
+
+No LLMs for patches / pull requests.
+
+No LLMs for comments on the bug tracker.
+
+English is encouraged, but not required. You are welcome to post in your native language and rely on others to have their own translation tools of choice to interpret your words.
+
 ## Start a Project Using Zig
 
 One of the best ways you can contribute to Zig is to start using it for a
