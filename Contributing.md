@@ -15,12 +15,7 @@ We are makers, not consumers.
 ## Start a Project Using Zig
 
 One of the best ways you can contribute to Zig is to start using it for a
-personal project. Here are some great examples:
-
- * [River](https://github.com/ifreund/river/) - a dynamic tiling wayland compositor 
- * [ncdu](https://dev.yorhel.nl/ncdu) - disk usage analyzer with an ncurses interface
-
-More examples can be found on the
+personal project. Great examples can be found on the
 [Community Projects Wiki](https://github.com/ziglang/zig/wiki/Community-Projects).
 
 Without fail, these projects lead to discovering bugs and helping flesh out use
