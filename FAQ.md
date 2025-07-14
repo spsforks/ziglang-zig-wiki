@@ -248,7 +248,7 @@ It's almost always a mistake for the same file to exist in multiple modules simu
 
 ## What is the status of async in Zig?
 
-We're so back, baby!
+[We're so back, baby](https://kristoff.it/blog/zig-new-async-io/)!
 
 Async functions regressed with the release of 0.11.0, however, the Zig Core Team is currently working on reintroducing them as a lower level primitive that powers I/O implementations.
 
