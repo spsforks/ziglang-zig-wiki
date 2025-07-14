@@ -82,6 +82,8 @@ See the [Compiler development section](#compiler-development) (near the end of t
  * [Zig Lang Stickers](https://t.me/addstickers/Ziglang)
  * [Zig Language Indonesia (Indonesian)](https://t.me/zigindonesia)
    - Owner: [Hadi Hidayat (Robi) Hammurabi](https://t.me/hadihammurabi)
+ * [Zig Telegram (Hebrew)](https://t.me/ziglang_il)
+   - Owner: [Tal Z](https://github.com/tal2)
 
 ## Matrix / Element
 
@@ -113,6 +115,10 @@ See the [Compiler development section](#compiler-development) (near the end of t
  * [Zig Nigeria](https://chat.whatsapp.com/Cv6PA8uBoEB9BoxnDOpKQI)
    - Moderator: [Ayodeji Adeoti](mailto:adeoti.15.jude@gmail.com)
    - Rules: Same as IRC
+ * [Zig lang Israel](https://chat.whatsapp.com/El49FFSVtPfCZoRmd4Ag4q)
+   - Rules:
+     * Be kind.
+     * Stay on topic.
 
 ## Email List
 
