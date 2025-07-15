@@ -11,15 +11,14 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [buzz](https://github.com/buzz-language/buzz) - A small/lightweight statically typed scripting language.
 * [capy](https://github.com/capy-ui/capy) - Cross-platform library for easily making true native GUIs in Zig.
 * [charm](https://github.com/jedisct1/zig-charm) - A tiny, self-contained cryptography library, implementing authenticated encryption and keyed hashing.
-* [cova](https://github.com/00JCIV00/cova) - Commands, Options, Values, Arguments. A simple yet robust cross-platform command line argument parsing library for Zig.
+* [cova](https://github.com/00JCIV00/cova) - Commands, Options, Values, Arguments. A simple yet robust cross-platform command-line argument parsing library for Zig.
 * [dvui](https://github.com/david-vanderson/dvui) - Immediate Zig GUI for Apps and Games.
 * [embed-dir](https://hg.sr.ht/~dermetfan/embed-dir) - A small Zig library for embedding directory trees with `@embedFile`.
-* [flags](https://github.com/n0s4/flags) - An easy, cross-platfrom command line argument parsing library.
+* [flags](https://github.com/n0s4/flags) - An easy, cross-platfrom command-line argument parsing library.
 * [flow](https://github.com/neurocyte/flow) - Flow Control: a programmer's text editor.
 * [Fundude](https://github.com/fengb/fundude) - Gameboy emulator running in wasm.
 * [Ghostty](https://github.com/ghostty-org/ghostty) - Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.
 * [Kiesel](https://codeberg.org/kiesel-js/kiesel) - A JavaScript engine written in Zig.
-* [zig-learning](https://github.com/zouyee/zig-learning) - A bunch of links to blog posts, articles, videos, etc for learning Zig.
 * [Lappland](https://github.com/alamlintang/lappland) - A dead simple diceware generator.
 * [Liacomfa_N]() - "Lion Algoritmo de Compresion en Fase | Lion Phase Compression Algorithm" Algorithm for compression with a reduction of 70% to 80% and integrating Python.
 * [libffi](https://github.com/alexrp/libffi) - libffi with a Zig build script.
@@ -50,14 +49,16 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [tofurkey](https://github.com/blblack/tofurkey) - a tool for distributed sync of Linux TCP Fastopen key rotations.
 * [Tzigame](https://sr.ht/~cnx/tzigame) - A collection of libraries for video game development in Zig.
 * [uscope](https://github.com/jcalabro/uscope) - A native, graphical debugger for Linux.
-* [yazap](https://github.com/PrajwalCH/yazap) - Command line argument parser for zig which supports flags, subcommand and nested subcommands out of the box.
+* [yazap](https://github.com/PrajwalCH/yazap) - Command-line argument parser for zig which supports flags, subcommand and nested subcommands out of the box.
 * [YieArKUNGFUZig](https://github.com/six519/YieArKUNGFUZig) - A Yie Ar Kung-Fu clone created in Zig with raylib.
 * [zalgebra](https://github.com/kooparse/zalgebra) - Linear algebra library for games and computer graphics.
 * [zenith](https://codeberg.org/zenith-editor/zenith) - Minimal text editor with familiar key bindings.
 * [zerve](https://github.com/floscodes/zerve) - Simple framework for writing web services and web apps.
 * [zf](https://github.com/natecraddock/zf) - commandline fuzzy finder that prioritizes matches on filenames.
-* [zig-args](https://github.com/MasterQ32/zig-args) - Alternative command line parser, uses `struct` as argument template.
-* [zig-clap](https://github.com/Hejsil/zig-clap) - A library for parsing command line arguments.
+* [zig-args](https://github.com/MasterQ32/zig-args) - Alternative command-line parser, uses `struct` as argument template.
+* [zig-clap](https://github.com/Hejsil/zig-clap) - A library for parsing command-line arguments.
+* [zig-cli](https://github.com/sam701/zig-cli) - A library for building command-line applications.
+* [zig-learning](https://github.com/zouyee/zig-learning) - A bunch of links to blog posts, articles, videos, etc for learning Zig.
 * [zig-sdk](https://github.com/vezel-dev/zig-sdk) - An MSBuild SDK for building Zig, C, and C++ projects using the Zig compiler.
 * [ZigGBA](https://github.com/wendigojaeger/ZigGBA) - Work in Progress SDK to write Game Boy Advance in Zig.
 * [Ziggy Pydust](https://pydust.fulcrum.so/latest/) - A framework for writing and packaging native Python extension modules written in Zig.
