@@ -7,23 +7,23 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [BamOS](https://github.com/bagggage/bamos) - An operating system kernel written in Zig.
 * [benice](https://git.sr.ht/~danyspin97/benice) - Apply CPU and I/O policies on system processes.
 * [Black Shades](https://sr.ht/~cnx/blackshades) - A psychic bodyguard FPS game.
-* [Bun](https://github.com/oven-sh/bun) - JavaScript runtime
-* [buzz](https://github.com/buzz-language/buzz) - A small/lightweight statically typed scripting language
-* [capy](https://github.com/capy-ui/capy) - Cross-platform library for easily making true native GUIs in Zig 
+* [Bun](https://github.com/oven-sh/bun) - JavaScript runtime.
+* [buzz](https://github.com/buzz-language/buzz) - A small/lightweight statically typed scripting language.
+* [capy](https://github.com/capy-ui/capy) - Cross-platform library for easily making true native GUIs in Zig.
 * [charm](https://github.com/jedisct1/zig-charm) - A tiny, self-contained cryptography library, implementing authenticated encryption and keyed hashing.
 * [cova](https://github.com/00JCIV00/cova) - Commands, Options, Values, Arguments. A simple yet robust cross-platform command line argument parsing library for Zig.
 * [dvui](https://github.com/david-vanderson/dvui) - Immediate Zig GUI for Apps and Games.
 * [embed-dir](https://hg.sr.ht/~dermetfan/embed-dir) - A small Zig library for embedding directory trees with `@embedFile`.
 * [flags](https://github.com/n0s4/flags) - An easy, cross-platfrom command line argument parsing library.
-* [flow](https://github.com/neurocyte/flow) - Flow Control: a programmer's text editor
+* [flow](https://github.com/neurocyte/flow) - Flow Control: a programmer's text editor.
 * [Fundude](https://github.com/fengb/fundude) - Gameboy emulator running in wasm.
 * [Ghostty](https://github.com/ghostty-org/ghostty) - Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.
-* [Kiesel](https://codeberg.org/kiesel-js/kiesel) - A JavaScript engine written in Zig
-* [zig-learning](https://github.com/zouyee/zig-learning) - A bunch of links to blog posts, articles, videos, etc for learning Zig
+* [Kiesel](https://codeberg.org/kiesel-js/kiesel) - A JavaScript engine written in Zig.
+* [zig-learning](https://github.com/zouyee/zig-learning) - A bunch of links to blog posts, articles, videos, etc for learning Zig.
 * [Lappland](https://github.com/alamlintang/lappland) - A dead simple diceware generator.
-* [Liacomfa_N]() - "Lion Algoritmo de Compresion en Fase | Lion Phase Compression Algorithm" Algorithm for compression with a reduction of 70% to 80% and integrating Python
+* [Liacomfa_N]() - "Lion Algoritmo de Compresion en Fase | Lion Phase Compression Algorithm" Algorithm for compression with a reduction of 70% to 80% and integrating Python.
 * [libffi](https://github.com/alexrp/libffi) - libffi with a Zig build script.
-* [libqt6zig](https://github.com/rcalixte/libqt6zig) - Qt 6 bindings for Zig
+* [libqt6zig](https://github.com/rcalixte/libqt6zig) - Qt 6 bindings for Zig.
 * [levee](https://sr.ht/~andreafeletto/levee) - Statusbar for the river wayland compositor.
 * [LoLa](https://github.com/masterQ32/LoLa-Native) - Script language written in pure Zig.
 * [Mach engine](https://github.com/hexops/mach) - Game engine & graphics toolkit for the future.
@@ -41,19 +41,19 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [scc](https://github.com/boyter/scc) - code line and complexity counter which has Zig support.
 * [scritcher](https://gitdab.com/luna/scritcher) - Glitch art scripting language.
 * [SDL Template](https://github.com/vbrusca/ZigSdlGameTemplate) - A bare bones game project template with SDL configured and ready to go.
-* [Sig](https://github.com/Syndica/sig) - A Solana validator client implementation written in Zig 
+* [Sig](https://github.com/Syndica/sig) - A Solana validator client implementation written in Zig.
 * [sudokuinzig](https://github.com/user00e00/sudokuinzig) - A basic sudoku solver.
 * [tinyfx](https://github.com/shakesoda/tinyfx) - Mid-level OpenGL rendering library in C with Zig wrapper.
 * [TigerBeetle](https://github.com/coilhq/tigerbeetle) - A purpose built accounting database for high throughput, safety and durability.
 * [TinyVG](https://tinyvg.tech/) - A tiny vector graphics format. SDK and renderer is implemented in Zig.
 * [TM35-Metronome](https://github.com/TM35-Metronome) - Tools for modifying and randomizing Pokémon games.
-* [tofurkey](https://github.com/blblack/tofurkey) - a tool for distributed sync of Linux TCP Fastopen key rotations
+* [tofurkey](https://github.com/blblack/tofurkey) - a tool for distributed sync of Linux TCP Fastopen key rotations.
 * [Tzigame](https://sr.ht/~cnx/tzigame) - A collection of libraries for video game development in Zig.
 * [uscope](https://github.com/jcalabro/uscope) - A native, graphical debugger for Linux.
 * [yazap](https://github.com/PrajwalCH/yazap) - Command line argument parser for zig which supports flags, subcommand and nested subcommands out of the box.
 * [YieArKUNGFUZig](https://github.com/six519/YieArKUNGFUZig) - A Yie Ar Kung-Fu clone created in Zig with raylib.
 * [zalgebra](https://github.com/kooparse/zalgebra) - Linear algebra library for games and computer graphics.
-* [zenith](https://codeberg.org/zenith-editor/zenith) - Minimal text editor with familiar key bindings
+* [zenith](https://codeberg.org/zenith-editor/zenith) - Minimal text editor with familiar key bindings.
 * [zerve](https://github.com/floscodes/zerve) - Simple framework for writing web services and web apps.
 * [zf](https://github.com/natecraddock/zf) - commandline fuzzy finder that prioritizes matches on filenames.
 * [zig-args](https://github.com/MasterQ32/zig-args) - Alternative command line parser, uses `struct` as argument template.
