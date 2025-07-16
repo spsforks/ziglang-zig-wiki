@@ -36,10 +36,11 @@ rm -rf lib/include
 cp -r $LLVM_INSTALL_PREFIX/lib/clang/$VER/include/ lib/
 ```
 
-Remove GPU offload headers:
+Remove GPU offload and other headers we don't support:
 
 ```
-rm -rf lib/include/*{cuda,gpu,hip,nvptx,offload,opencl}*
+rm -rf lib/include/*{cuda,gpu,hip,nvptx,offload,omp,opencl}*
+rm -rf lib/include/*{Fortran,fuzzer,orc,profile,sanitizer,xray}*
 ```
 
 Update `lib/libcxx/`, `lib/libcxxabi`, and `lib/libunwind` to the latest
