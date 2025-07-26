@@ -25,6 +25,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [libqt6zig](https://github.com/rcalixte/libqt6zig) - Qt 6 bindings for Zig.
 * [levee](https://sr.ht/~andreafeletto/levee) - Statusbar for the river wayland compositor.
 * [LoLa](https://github.com/masterQ32/LoLa-Native) - Script language written in pure Zig.
+* [lsr](https://tangled.sh/@rockorager.dev/lsr) - `ls` but with io_uring.
 * [Mach engine](https://github.com/hexops/mach) - Game engine & graphics toolkit for the future.
 * [Matrix Utils](https://github.com/vbrusca/ZigMatrixUtils) - Matrix manipulation and utility library.
 * [Mime](https://github.com/zon-dev/mime) Support MIME (HTTP Media Types) parse in Zig.
