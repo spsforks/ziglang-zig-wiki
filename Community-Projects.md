@@ -20,6 +20,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [Ghostty](https://github.com/ghostty-org/ghostty) - Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.
 * [Kiesel](https://codeberg.org/kiesel-js/kiesel) - A JavaScript engine written in Zig.
 * [Lappland](https://github.com/alamlintang/lappland) - A dead simple diceware generator.
+* [lcalc](https://codeberg.org/lch361/lcalc) - A general purpose command line calculator.
 * [Liacomfa_N]() - "Lion Algoritmo de Compresion en Fase | Lion Phase Compression Algorithm" Algorithm for compression with a reduction of 70% to 80% and integrating Python.
 * [libffi](https://github.com/alexrp/libffi) - libffi with a Zig build script.
 * [libqt6zig](https://github.com/rcalixte/libqt6zig) - Qt 6 bindings for Zig.
@@ -42,6 +43,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [scritcher](https://gitdab.com/luna/scritcher) - Glitch art scripting language.
 * [SDL Template](https://github.com/vbrusca/ZigSdlGameTemplate) - A bare bones game project template with SDL configured and ready to go.
 * [Sig](https://github.com/Syndica/sig) - A Solana validator client implementation written in Zig.
+* [Spiral](https://codeberg.org/lch361/spiral) - A line editing library for CLI applications with Helix/Kakoune editing model.
 * [sudokuinzig](https://github.com/user00e00/sudokuinzig) - A basic sudoku solver.
 * [tinyfx](https://github.com/shakesoda/tinyfx) - Mid-level OpenGL rendering library in C with Zig wrapper.
 * [TigerBeetle](https://github.com/coilhq/tigerbeetle) - A purpose built accounting database for high throughput, safety and durability.
