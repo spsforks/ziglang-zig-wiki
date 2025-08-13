@@ -550,49 +550,49 @@ For each `TARGET`/`TARGET_ARCH` pair, set up a sysroot and install libc in it (t
 ```bash
 mkdir -p sysroot/amd64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=amd64 TARGET_ARCH=amd64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=amd64 TARGET_ARCH=amd64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/amd64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=amd64 TARGET_ARCH=amd64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libstdthreads lib/libthr lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/amd64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=amd64 TARGET_ARCH=amd64
 ```
 
 ```bash
 mkdir -p sysroot/aarch64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=arm64 TARGET_ARCH=aarch64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=arm64 TARGET_ARCH=aarch64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/aarch64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=arm64 TARGET_ARCH=aarch64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libstdthreads lib/libthr lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/aarch64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=arm64 TARGET_ARCH=aarch64
 ```
 
 ```bash
 mkdir -p sysroot/armv7 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=arm TARGET_ARCH=armv7 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=arm TARGET_ARCH=armv7 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/armv7 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=arm TARGET_ARCH=armv7 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libstdthreads lib/libthr lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/armv7 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=arm TARGET_ARCH=armv7
 ```
 
 ```bash
 mkdir -p sysroot/i386 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=i386 TARGET_ARCH=i386 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=i386 TARGET_ARCH=i386 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/i386 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=i386 TARGET_ARCH=i386 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libstdthreads lib/libthr lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/i386 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=i386 TARGET_ARCH=i386
 ```
 
 ```bash
 mkdir -p sysroot/powerpc && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libstdthreads lib/libthr lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc
 ```
 
 ```bash
 mkdir -p sysroot/powerpc64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libstdthreads lib/libthr lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/powerpc64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=powerpc TARGET_ARCH=powerpc64
 ```
 
 ```bash
 mkdir -p sysroot/riscv64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py buildworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64 SRCCONF=$PWD/src.conf NO_SHARE=1 && \
-    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libthr lib/libstdthreads lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/riscv64 && \
+    MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py installworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64 SRCCONF=$PWD/src.conf NO_SHARE=1 NO_LIBS=1 SUBDIR_OVERRIDE="include lib/libc lib/libdl lib/libelf lib/libexecinfo lib/librt lib/libstdthreads lib/libthr lib/libutil lib/msun libexec/rtld-elf" NO_ROOT=1 DESTDIR=$PWD/sysroot/riscv64 && \
     MAKEOBJDIRPREFIX=$PWD/build tools/build/make.py cleanworld --bootstrap-toolchain -j$(nproc) TARGET=riscv TARGET_ARCH=riscv64
 ```
 
