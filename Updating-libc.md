@@ -793,14 +793,14 @@ Remove headers that are not related to the libraries we care about:
 ```bash
 rm -rf obj/sysroot/*/usr/include/g++
 rm -rf obj/sysroot/*/usr/include/gcc-*
+rm -rf obj/sysroot/*/usr/include/lua.hpp
 ```
 
 It's known that we currently ship more headers that could be removed, but doing so will unfortunately require extensive fine-grained analysis of hundreds of headers. This is partially a result of NetBSD not having a clear separation between kernel and userspace headers like Linux.
 
-Remove some broken symlinks left over by the build system:
+Remove a broken symlink left over by the build system:
 
 ```bash
-rm -f obj/sysroot/*/usr/include/sys/soundcard.h
 rm -f obj/sysroot/*/usr/libexec/ld.elf_so
 ```
 
