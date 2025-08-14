@@ -703,6 +703,8 @@ index ca3971b3e84c..5aad01f0ea84 100755
 +	make_in_dir external/bsd/elftoolchain/common includes
 +	make_in_dir external/bsd/elftoolchain/lib/libelf includes
 +	make_in_dir lib/libexecinfo includes
++	make_in_dir lib/libossaudio includes
++	make_in_dir external/mit/lua includes
 +	make_in_dir libexec/ld.elf_so includes
 +
 +	make_in_dir lib/csu dependall
