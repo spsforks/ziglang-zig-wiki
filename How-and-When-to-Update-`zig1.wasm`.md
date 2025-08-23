@@ -1,5 +1,3 @@
-Note that the guidance in this page largely depends on #22505, which is not yet merged at the time of writing.
-
 ## Background
 
 The file `stage1/zig1.wasm` is the start of the compiler's bootstrap chain. It is a minimal
