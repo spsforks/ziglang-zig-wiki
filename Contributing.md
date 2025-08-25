@@ -59,9 +59,6 @@ The most highly regarded argument in such a discussion is a real world use case.
 
 ## Editing Source Code
 
-These instructions are for editing the compiler source located at `src/`.
-For contributing to the standard library, see [Directly Testing the Standard Library with `zig test`](#directly-testing-the-standard-library-with-zig-test).
-
 First, [build zig from source](https://github.com/ziglang/zig/wiki/Building-Zig-From-Source).
 
 For a smooth workflow, it is recommended to use CMake with the following settings:
@@ -122,8 +119,6 @@ run is `test-behavior`. When editing documentation it is `docs`. You can find
 this information and more in the `zig build --help` menu.
 
 ### Directly Testing the Standard Library with `zig test`
-
-These instructions can be run with a locally built `zig` or a pre-built binary downloaded from [ziglang.org/download](https://ziglang.org/download/).
 
 This command will run the standard library tests under a small number of
 configurations and is estimated to complete in 3 minutes:
