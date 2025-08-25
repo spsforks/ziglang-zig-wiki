@@ -59,7 +59,7 @@ The most highly regarded argument in such a discussion is a real world use case.
 
 ## Editing Source Code
 
-These instructions are for editing the compiler source located `src/`.
+These instructions are for editing the compiler source located at `src/`.
 For contributing to the standard library, see [Directly Testing the Standard Library with `zig test`](#directly-testing-the-standard-library-with-zig-test).
 
 First, [build zig from source](https://github.com/ziglang/zig/wiki/Building-Zig-From-Source).
