@@ -1,5 +1,5 @@
 # Feedback on Zig Language from a Developer's Perspective
-
+ -This feedback is specifically targeted at Zig version 0.15.1.
 ## Personal Introduction
 I am an ordinary developer with over 10 years of experience using C#, and I have also worked with TypeScript for frontend development. I currently use VSCode. I have a strong affinity for scripting languages and am interested in workflows, such as the current PowerShell + C# mid-tier applications. I appreciate how PowerShell can use `add-type` and `import-module` to integrate C# DLLs and call their members, leveraging the shared .NET base library. However, I find C#'s numerous paradigms—page objects, functional, scripting dynamism, C-like styles, etc.—redundant. With annual updates adding features without removing others, it creates decision fatigue and a heavy cognitive load. Additionally, I prioritize language performance, which has led me to explore Zig. I admire Zig's reputed performance, stability, and the impressive success of Bun.js. After two days of learning, I’ve grasped Zig’s basic syntax and features, including the removal of `async/await` in newer versions. I respect Zig’s achievements and offer the following personal feedback, rated on a scale from a (not recommended) to e (very important). This is not guidance but honest personal impressions.
 
