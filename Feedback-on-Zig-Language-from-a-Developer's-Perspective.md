@@ -1,5 +1,5 @@
 # Feedback on Zig Language from a Developer's Perspective
- -This feedback is specifically targeted at Zig version 0.15.1.
+ - This feedback is specifically targeted at Zig version 0.15.1.
 ## Personal Introduction
 I am an ordinary developer with over 10 years of experience using C#, and I have also worked with TypeScript for frontend development. I currently use VSCode. I have a strong affinity for scripting languages and am interested in workflows, such as the current PowerShell + C# mid-tier applications. I appreciate how PowerShell can use `add-type` and `import-module` to integrate C# DLLs and call their members, leveraging the shared .NET base library. However, I find C#'s numerous paradigms—page objects, functional, scripting dynamism, C-like styles, etc.—redundant. With annual updates adding features without removing others, it creates decision fatigue and a heavy cognitive load. Additionally, I prioritize language performance, which has led me to explore Zig. I admire Zig's reputed performance, stability, and the impressive success of Bun.js. After two days of learning, I’ve grasped Zig’s basic syntax and features, including the removal of `async/await` in newer versions. I respect Zig’s achievements and offer the following personal feedback, rated on a scale from a (not recommended) to e (very important). This is not guidance but honest personal impressions.
 
@@ -15,7 +15,7 @@ I am an ordinary developer with over 10 years of experience using C#, and I have
 | [] Slices                | e      | Zero-copy semantics are key to performance. C#'s `Span<T>` might have drawn inspiration from this—a normal exchange among languages. It’s a vital infrastructure for performance. |
 | No OO, no interfaces, using duck typing | d      | Supported; the heavyweight OO approach feels unnecessary, and I prefer lightweight, script-like styles. |
 | Separation of while/for functionality | d      | Great to see reduced overlap between `for` and `while`, minimizing redundancy. |
-| Capture with |...| in if/for/while | b      | Not supported; uncommon in most languages, and alternative approaches seem sufficient. The `for` use case might justify it, but `while` with (condition) (variables) feels unnecessary. |
+| Capture with in if/for/while | b      | Not supported; uncommon in most languages, and alternative approaches seem sufficient. The `for` use case might justify it, but `while` with (condition) (variables) feels unnecessary. |
 | if-else, for as expressions | d      | Nice functional style, worth supporting. Could evolve further. Suggestion: allow omitting braces for single-statement blocks (as in C#), if not already supported. |
 | Various else follow-ups (while{}else{}, for?else) | a      | Feels chaotic and unnecessary.                                         |
 | blk:{ ... break; ...}    | c      | Unique and odd; seems like an intermediate code feature, worth observing. |
