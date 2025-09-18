@@ -1,1 +1,0 @@
-We need to ternary operator on Zig. short if else are good but I am looking for ternary operator. Can you add any interface like anytype? 
