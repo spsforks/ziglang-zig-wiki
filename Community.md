@@ -53,6 +53,9 @@ See the [Compiler development section](#compiler-development) (near the end of t
    - Moderators: [liuchong](https://github.com/liuchong)
    - Rules: follows [Zig Programming Language Discord](https://discord.gg/gxsFFjE)'s rule
 
+* [Zif-DE](https://discord.gg/G8HgRJaqbB)
+   - Moderators: [Shadowdara](https://github.com/shadowdara)
+
 ## Tencent QQ
 
  * [Expert Zig(Chinese)](https://qm.qq.com/cgi-bin/qm/qr?k=Grsz9EpZRobM3P_K9Ch5e59N6xXQFYUB&authKey=DBD1qC54GFzwHo1B5aK/Ola6sgoQdxHBZWc5gHfhZ0LU6nEf/0d6cr6rnTpaOSrt&noverify=0): 930564004
