@@ -53,7 +53,7 @@ See the [Compiler development section](#compiler-development) (near the end of t
    - Moderators: [liuchong](https://github.com/liuchong)
    - Rules: follows [Zig Programming Language Discord](https://discord.gg/gxsFFjE)'s rule
 
-* [Zig-DE](https://discord.gg/G8HgRJaqbB)
+* [Zig-DE(German)](https://discord.gg/G8HgRJaqbB)
    - Moderators: [Shadowdara](https://github.com/shadowdara)
    - Rules: follows [Zig Programming Language Discord](https://discord.gg/gxsFFjE)'s rule
 
