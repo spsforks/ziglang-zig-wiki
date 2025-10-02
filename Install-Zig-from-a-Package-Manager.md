@@ -13,7 +13,7 @@ packaged for, and what the current packaged version is.
 ## Alpine Linux
 
 ```
-apk add zig # 0.14.1 in Alpine 3.22
+apk add zig
 ```
 ## Opensuse Tumbleweed
 ```
