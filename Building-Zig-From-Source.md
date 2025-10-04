@@ -39,7 +39,7 @@ This produces `stage3/bin/zig` which is the Zig compiler built by itself.
 brew install llvm@20 lld@20 cmake
 mkdir build
 cd build
-cmake .. -DZIG_STATIC_LLVM=ON -DZIG_STATIC_ZSTD=ON -DCMAKE_PREFIX_PATH="$(brew --prefix llvm@20);$(brew --prefix lld@20);$(brew --prefix zstd)"
+cmake .. -DZIG_STATIC_LLVM=ON -DZIG_STATIC_ZSTD=ON -DCMAKE_PREFIX_PATH="$(brew --prefix llvm@21);$(brew --prefix lld@21);$(brew --prefix zstd)/lib"
 make install
 ```
 
