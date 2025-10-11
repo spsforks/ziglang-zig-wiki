@@ -102,9 +102,9 @@ See the [Compiler development section](#compiler-development) (near the end of t
     - Rules: Same as IRC (for now)
 
 
-## Revolt
+## Stoat
 
- * [Zig Programming Language](https://rvlt.gg/zM0bnVNJ)
+ * [Zig Programming Language](https://old.stoat.chat/invite/zM0bnVNJ)
    - Moderators: [Ali Cheraghi](https://github.com/alichraghi)
 
 ## Slack
