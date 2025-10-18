@@ -77,6 +77,7 @@ These can be projects written in Zig, or projects that support Zig. Feel free to
 * [zigcat](https://github.com/abhizig2024/zigcat) - A Lightweight HTTP Web Server.
 * [zignal](https://github.com/bfactory-ai/zignal) - Image processing library.
 * [zimdjson](https://github.com/ezequielramis/zimdjson) - Parsing gigabytes of JSON per second. Zig port of simdjson with fundamental features.
+* [zxz](https://codeberg.org/tranzystorekk/zxz) - CLI client for The Null Pointer (0x0.st) pastebin service
 
 If a project in the above list has been abandoned for over 6 months, you are welcome to edit this wiki and delete it from this list.
 
