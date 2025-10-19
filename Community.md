@@ -94,6 +94,9 @@ See the [Compiler development section](#compiler-development) (near the end of t
  * [#zig:tchncs.de](https://matrix.to/#/#zig:tchncs.de)
     - Moderators: [Josias](https://github.com/justjosias), [Simon A. Nielsen Knights](https://github.com/tauoverpi)
     - Rules: Same as IRC
+ * [#bayareazig:matrix.org](https://matrix.to/#/#bayareazig:matrix.org)
+    - Moderators: [Salar Rahmanian](https://github.com/softinio)
+    - Rules: Same as IRC
 
 ## Zulip
 
@@ -195,6 +198,7 @@ https://zig.show/
  * [Isaac Freund](https://www.twitch.tv/ifreund_) - River, a Wayland compositor in Zig
  * [Auguste Rame](https://www.twitch.tv/SuperAuguste) - Zig + Java stuff (JNI, JVM impl in Zig), random Zig projects, Zig meme making, and more - [Archived Videos](https://www.youtube.com/channel/UC8JUunJCTUo0icqJzUfbT2A), [Recommended Video](https://www.youtube.com/watch?v=6Zw6llGGRwA)
  * [sphaerophoria](https://www.twitch.tv/sphaerophoria) - Various projects in Zig and Rust - [Archived Videos](https://www.youtube.com/@sphaerophoria/videos)
+ * [Salar Rahmanian](https://www.twitch.tv/softinio) - Zig related streaming, including Bay Area Zig User Group online events streamed
 
 ## Learning resources
 
@@ -214,6 +218,13 @@ https://zig.show/
 ## Blog posts
 
 [Collection of blog posts](https://gist.github.com/LewisGaul/d5b303da9c03bf95f778c64e12ef1c5e)
+
+## Meetup / User Groups
+
+- [Bay Area Zig User Group](https://luma.com/zig) - Zig User Group covering San Francisco Bay Area including Silicon Valley
+  - Organizers: [Salar Rahmanian](https://github.com/softinio)
+  - Rules: Same as IRC
+  - Type of events: In-Person and Online
 
 ## Others
 
