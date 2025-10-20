@@ -1,0 +1,1 @@
+The YY-Thunks (https://github.com/Chuyu-Team/YY-Thunks) project is a good strategy for compatibility with older versions of Windows, such as Windows XP. Can zig make use of it?
