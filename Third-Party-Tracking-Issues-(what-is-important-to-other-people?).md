@@ -32,3 +32,4 @@ This list is *unordered*. Please add new items to the **bottom**.
 * [Jetzig](https://github.com/jetzig-framework/jetzig/issues/136)
 * [uscope](https://github.com/jcalabro/uscope/issues/3)
 * [Orca](https://github.com/orca-app/orca/issues/123)
+* [gatorcat](https://github.com/jeffective/gatorcat/issues/29)
